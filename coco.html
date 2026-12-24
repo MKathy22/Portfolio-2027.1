@@ -1,0 +1,587 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="same-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b2348">
+  <meta name="color-scheme" content="light">
+  <title>K.Manicke - CoCo</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="icon" type="image/png" href="img/Portrait2-sm.webp">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/kit.css">
+  <style>
+    .ls-icon { background: none; border-radius: 0; }
+    .ls-icon img { filter: none; width: 90px; height: 90px; }
+
+    /* TYPOGRAPHY */
+    .sec-text { max-width: none; }
+
+    /* USER CARDS */
+    .user-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .user-card .badge { margin-bottom: .65rem; }
+
+    /* PROBLEMS GRID */
+    .img-card { padding: 0; }
+    .img-card-photo img { width: 100%; height: auto; display: block; }
+    .img-card-photo.natural { aspect-ratio: unset; }
+
+    /* RESEARCH CARD */
+    .research-card ul { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; }
+
+    /* SCENARIO */
+    .scenario-section { background: var(--bg-a); padding: clamp(2.5rem, 6vw, 4rem) var(--gutter); }
+
+    /* CITATION */
+    .citation-inner { max-width: 760px; margin: 0 auto; }
+    .citation-inner .sec-label { justify-content: center; }
+
+    /* PERSONAS GRID */
+    .personas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    @media(max-width:860px) { .personas-grid { grid-template-columns: 1fr; } }
+
+    /* SCENARIO IMAGE PAIR */
+    .scenario-pair { display: flex; gap: 1.25rem; margin-top: 1.5rem; align-items: flex-start; }
+    .scenario-pair img { width: auto; display: block; border-radius: 10px; box-shadow: var(--shadow); flex-shrink: 0; }
+    @media(max-width: 640px) {
+      .scenario-pair { flex-direction: column; }
+      .scenario-pair img { height: auto !important; width: 100%; }
+    }
+
+    /* SOLUTION CARDS */
+    #solution .card.img-card { display: flex; flex-direction: column; }
+    #solution .img-card-photo img { width: 100%; height: auto; display: block; }
+  </style>
+  <link rel="stylesheet" href="assets/kit-case.css">
+  <script src="assets/kit.js" defer></script>
+</head>
+
+<body class="case">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- FLOATING ACTIONS -->
+  <div class="fab-wrap" role="region" aria-label="Quick actions">
+    <button class="fab" id="backTop" aria-label="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- DRAWER -->
+  <div class="drawer-overlay" id="dOverlay" aria-hidden="true"></div>
+  <nav class="side-drawer" id="sDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <button class="drawer-x" id="dClose" type="button" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="index.html#projects"><span>Projects</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="index.html#about"><span>About</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="index.html#testimonials"><span>Testimonials</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="files/CV Katharina Manicke.pdf" download><span>Download CV</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span></a>
+    <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="d-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span></a>
+    <a href="mailto:manikath22@gmail.com" class="drawer-contact-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact me</a>
+  </nav>
+
+  <!-- MAIN NAV -->
+  <header class="site-header" id="sHdr">
+    <div class="navbar">
+      <a href="index.html" class="brand" aria-label="Katharina Manicke, Product &amp; UX Designer – Home">
+        <img class="brand-mono" src="img/Portrait2-sm.webp" alt="" width="40" height="40">
+        <span class="brand-txt"><span class="brand-name">Katharina Manicke</span><span class="brand-role">Product &amp; UX Designer</span></span>
+      </a>
+      <div class="nav-cluster">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#testimonials">Testimonials</a>
+          <a href="files/CV Katharina Manicke.pdf" download>Download CV</a>
+        </nav>
+        <div class="hdr-right">
+          <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer" class="hdr-linkedin" aria-label="LinkedIn profile (opens in a new tab)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          </a>
+          <a href="mailto:manikath22@gmail.com" class="btn-contact">Contact me</a>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sDrawer"><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-section" id="top" aria-label="Project introduction">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <a href="index.html#projects" class="back-link-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to projects</a>
+        <p class="hero-eye" aria-hidden="true">Ludwig Maximilian University Munich</p>
+        <h1 class="hero-title">Designing bonds to<br><em>bridge distance.</em></h1>
+        <p class="hero-sub">A connected plush toy that helps parents and young children feel close when they're apart. Tangible interaction, no screens.</p>
+        <div class="hero-meta" role="group" aria-label="Project metadata">
+          <span class="badge">Mar 2025</span>
+          <span class="badge">Experience Design</span>
+          <span class="badge">Physical Prototype</span>
+          <span class="badge">Group Project</span>
+          <a href="https://dl.acm.org/doi/10.1145/3772318.3790727" target="_blank" rel="noopener noreferrer"
+            style="display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;background:var(--accent);color:#fff;border:1px solid transparent;padding:3px 11px;border-radius:var(--radius-btn);text-decoration:none;transition:filter .2s;"
+            aria-label="View published paper at ACM CHI 2026">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+            Published in Paper, CHI'26
+          </a>
+        </div>
+      </div>
+      <div class="hero-mock" role="region" aria-label="CoCo product photo">
+        <picture>
+          <source media="(max-width: 860px)" srcset="img/coco/Coco.webp">
+          <img src="img/coco/CocoHF.webp" alt="CoCo Communication Companions — plush teddy and keychain">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAG NAV -->
+  <nav id="tag-nav" aria-label="Section navigation">
+    <div class="tag-nav-inner">
+      <a href="#problem"><span>Problem</span></a>
+      <a href="#solution"><span>Solution</span></a>
+      <a href="#features"><span>Features</span></a>
+      <a href="#users"><span>Users</span></a>
+      <a href="#scenario"><span>Scenario</span></a>
+      <a href="#process"><span>Process</span></a>
+      <a href="#outcome"><span>Outcome</span></a>
+      <a href="#contribution"><span>Contribution</span></a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- PROBLEM -->
+    <section id="problem" aria-labelledby="h-problem">
+      <div class="inner">
+        <div class="two-col">
+          <div class="reveal">
+            <div class="sec-label">The Problem</div>
+            <h2 class="sec-h2" id="h-problem">Families are often apart, and today's tools weren't made for small children</h2>
+            <p class="sec-text" style="margin-top:.75rem">Work, travel and everyday life keep families apart. In some situations, it's hard to stay emotionally close.</p>
+            <p class="sec-text" style="margin-top:.75rem">What's missing is a gentle, simple way to show presence and affection, especially for very young children.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1rem" role="list">
+            <div class="card num-card reveal" role="listitem">
+              <div class="num" aria-hidden="true">01</div>
+              <div>
+                <h4 class="sec-h4">Screens aren't built for children</h4>
+                <p style="font-size:13px;color:var(--text-muted)">Video calls and messaging apps are designed for
+                  adults. For young children, these interactions can feel overwhelming, distracting or just too complex.</p>
+              </div>
+            </div>
+            <div class="card num-card reveal d1" role="listitem">
+              <div class="num" aria-hidden="true">02</div>
+              <div>
+                <h4 class="sec-h4">Emotional presence gets lost in digital communication</h4>
+                <p style="font-size:13px;color:var(--text-muted)">Digital tools can't replace the warmth of being there, or the comfort of a hug.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPPORTUNITY / HMW -->
+    <div id="opportunity" class="quote-section" role="region" aria-labelledby="h-opportunity">
+      <div class="quote-inner">
+        <div class="sec-label reveal" id="h-opportunity">The Opportunity</div>
+        <p class="quote-text reveal">How might we create a form of communication that feels <mark class="mk">as natural as a hug</mark>?</p>
+        <p class="sec-text reveal" style="margin: 1.25rem auto 0; text-align:center;">We needed a way to communicate that <mark class="mk">goes beyond screens</mark>: something tangible and simple that carries real feeling. The goal was a physical interaction that lets parent and child feel close.</p>
+      </div>
+    </div>
+
+    <!-- SOLUTION -->
+    <section id="solution" aria-labelledby="h-solution">
+      <div class="inner">
+        <div class="sec-label reveal">The Solution</div>
+        <h2 class="sec-h2 reveal" id="h-solution">Turning emotional connection into physical interaction with a pair of connected teddies.</h2>
+        <p class="sec-text reveal" style="margin-bottom:1.75rem">CoCo, the Communication Companion, is a pair of connected teddies: one in the parent's pocket, one in the child's arms.</p>
+        <div class="cards-grid-3 reveal" role="list">
+          <div class="card img-card" role="listitem">
+            <div class="img-card-photo natural">
+              <img src="img/coco/T-small-incl.sketch.webp" alt="Keychain teddy — sketch and final object">
+            </div>
+            <div class="img-card-body">
+              <div class="sec-h4">Keychain Teddy</div>
+              <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.5rem;">A small companion for the parent. It's always close by, and one button press sends a signal at any time of day.</p>
+            </div>
+          </div>
+          <div class="card img-card" role="listitem">
+            <div class="img-card-photo natural">
+              <img src="img/coco/T-big-incl.sketch.webp" alt="Plush teddy — sketch and final object">
+            </div>
+            <div class="img-card-body">
+              <div class="sec-h4">Plush Teddy</div>
+              <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.5rem;">A soft plush toy for the child. Its heart glows when a signal arrives, and a hug plays the parent's message.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY FEATURES -->
+    <section id="features" aria-labelledby="h-features">
+      <div class="inner">
+        <div class="sec-label reveal">Key Features</div>
+        <h2 class="sec-h2 reveal" id="h-features">Designing for both emotional clarity and effortless use.</h2>
+        <div class="cards-grid reveal" role="list">
+          <div class="research-card reveal" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+              </svg></div>
+            <div class="sec-h4">Simplicity</div>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.4rem;">Easy to use: record, hug, listen. One button sends a message instantly, from anywhere. No screens, no logins, nothing to figure out for parent or child.</p>
+          </div>
+          <div class="research-card reveal d1" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
+                <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" />
+                <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
+                <path
+                  d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+              </svg></div>
+            <div class="sec-h4">Tangibility</div>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.4rem;">Physical objects are easy to understand, especially for children, who explore the world through touch. A hug plays the audio. No screen, no button.</p>
+          </div>
+          <div class="research-card reveal d2" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg></div>
+            <div class="sec-h4">Connection</div>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.4rem;">Keeps parent and child close, even across distance. Light and voice messages carry warmth and presence.</p>
+          </div>
+          <div class="research-card reveal d3" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4" />
+                <path d="M8 12h8" />
+              </svg></div>
+            <div class="sec-h4">Embodiment</div>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.4rem;">Uses an object children already love, the teddy bear, to connect. Because the child already trusts it, emotional communication becomes something they can hug.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USERS & PERSONAS -->
+    <section id="users" aria-labelledby="h-users">
+      <div class="inner">
+        <div class="sec-label reveal">Users &amp; Personas</div>
+        <h2 class="sec-h2 reveal" id="h-users">Grounding the design in real user needs and behaviours.</h2>
+        <p class="sec-text reveal" style="margin-bottom:1.75rem">CoCo was designed around two core users. Their needs guided every decision, from the single button to the softness of the plush.</p>
+        <div class="personas-grid" role="list">
+          <div role="listitem" style="display:flex;flex-direction:column;gap:.75rem">
+            <div class="user-card reveal" style="flex-direction:row;align-items:center;text-align:left;gap:1rem">
+              <div
+                style="font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1;min-width:2.4rem;flex-shrink:0">
+                01</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:.4rem">Children</div>
+                <p style="margin-top:0">Young children who find comfort in familiar objects and communicate through touch rather than words or screens.</p>
+              </div>
+            </div>
+            <img src="img/coco/Persona Child.webp" alt="Persona — The Young Child" class="reveal d1"
+              style="width:100%;height:auto;display:block;border-radius:8px;">
+          </div>
+          <div role="listitem" style="display:flex;flex-direction:column;gap:.75rem">
+            <div class="user-card reveal d1" style="flex-direction:row;align-items:center;text-align:left;gap:1rem">
+              <div
+                style="font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1;min-width:2.4rem;flex-shrink:0">
+                02</div>
+              <div>
+                <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:.4rem">Family &amp; Parents
+                </div>
+                <p style="margin-top:0">Working parents, separated families, and caregivers who want to stay emotionally
+                  present throughout the day without picking up a phone.</p>
+              </div>
+            </div>
+            <img src="img/coco/Persona Parent.webp" alt="Persona — The Working Parent" class="reveal d2"
+              style="width:100%;height:auto;display:block;border-radius:8px;">
+          </div>
+        </div>
+        <div class="reflection-box reveal" style="margin-top:1.5rem">
+          <p class="rfl-label">Design Insight</p>
+          <p>These personas guided decisions around simplicity, feedback type, and form factor at every stage. The child
+            persona in particular pushed us toward a purely tactile and light-based response, without anything that needs reading, listening or interpretation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENARIO & STORYBOARD -->
+    <section id="scenario" class="scenario-section" aria-labelledby="h-scenario">
+      <div class="inner">
+        <div class="sec-label reveal">Scenario &amp; Storyboard</div>
+        <h2 class="sec-h2 reveal" id="h-scenario">Bringing CoCo to life through storytelling.</h2>
+        <p class="sec-text reveal" style="margin-bottom:.5rem">A storyboard of CoCo in daily use, plus four scenarios of how families might connect in different situations.</p>
+        <div class="scenario-pair reveal">
+          <img src="img/coco/Scenarios.webp"
+            alt="CoCo scenario — parent and child connected through their companion teddies">
+          <img src="img/coco/Storyboard.webp" alt="CoCo storyboard">
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" aria-labelledby="h-process">
+      <div class="inner">
+        <div class="sec-label reveal">The Process</div>
+        <h2 class="sec-h2 reveal" id="h-process">Exploring how connection can be felt, not just seen or heard.</h2>
+        <p class="sec-text reveal" style="margin-bottom:.5rem">The project began by looking at how people stay
+          emotionally close at a distance. Early ideation focused on non-digital communication, which led to concepts
+          centred around touch, light, and physical presence.</p>
+        <div class="cards-grid">
+          <div class="research-card reveal">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg></div>
+            <div class="sec-h4">Ideation</div>
+            <ul>
+              <li>Experience pattern</li>
+              <li>Problem statement</li>
+              <li>User group</li>
+              <li>Goal &amp; solution concept</li>
+            </ul>
+          </div>
+          <div class="research-card reveal d1">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+              </svg></div>
+            <div class="sec-h4">Design Iteration</div>
+            <ul>
+              <li>Sketches of connected object concepts</li>
+              <li>State chart & logo design iterations</li>
+              <li>User personas, storyboard & scenarios</li>
+              <li>Regular discussion & feedback in class</li>
+            </ul>
+          </div>
+          <div class="research-card reveal d2">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg></div>
+            <div class="sec-h4">Prototyping</div>
+            <ul>
+              <li>Deciding on/ordering compatible products and materials</li>
+              <li>Embedding & connecting LEDs</li>
+              <li>3D printing heart cover</li>
+            </ul>
+          </div>
+          <div class="research-card reveal d3">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg></div>
+            <div class="sec-h4">Delivering</div>
+            <ul>
+              <li>Filming & photography with potential users</li>
+              <li>Video production (Editing, Cutting, Voice-Over)</li>
+              <li>Visual storytelling and documentation</li>
+              <li>Presentation & publication (blog post with final video)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTCOME -->
+    <section id="outcome" aria-labelledby="h-outcome">
+      <div class="inner">
+        <div class="sec-label reveal">Outcome</div>
+        <h2 class="sec-h2 reveal" id="h-outcome">A working prototype, a visual story and a film to make the feeling real.</h2>
+        <p class="sec-text reveal" style="margin-bottom:1rem">We presented the final concept in a way that shows how the product feels to use, not only how it works.</p>
+        <div class="cards-grid-3 reveal" role="list">
+          <div class="card img-card" role="listitem">
+            <div class="img-card-photo natural">
+              <img src="img/coco/Storytelling.webp" alt="Visual storytelling and documentation">
+            </div>
+            <div class="img-card-body">
+              <div class="sec-h4">Visual Storytelling</div>
+              <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.5rem;">Documentation and visuals that explain the feeling behind each design decision.</p>
+              <ul style="margin-top:.75rem;display:flex;flex-direction:column;gap:.3rem">
+                <li>Product ideation iterations</li>
+                <li>From concept sketches to final objects</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card img-card" role="listitem">
+            <div class="img-card-photo natural">
+              <img src="img/coco/Prototype.webp" alt="Functional CoCo prototype with embedded electronics">
+            </div>
+            <div class="img-card-body">
+              <div class="sec-h4">Physical Prototype</div>
+              <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.5rem;">A working pair of
+                CoCo companions that shows the full interaction loop, from heart press to light response.</p>
+              <ul style="margin-top:.75rem;display:flex;flex-direction:column;gap:.3rem">
+                <li>Soft LED feedback</li>
+                <li>Touch &amp; squeeze sensor in the teddy's chest</li>
+                <li>Single press-button on the keychain</li>
+                <li>Wireless signal transmission</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card img-card" role="listitem">
+            <div class="img-card-photo natural">
+              <img src="img/coco/Video.webp" alt="Interaction video — CoCo in use">
+            </div>
+            <div class="img-card-body">
+              <div class="sec-h4">Interaction Video</div>
+              <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.5rem;">A short in-action
+                marketing video that shows CoCo in a real-life scene, in the everyday moments between parent and child.</p>
+              <div style="display:flex;flex-direction:column;gap:.45rem;margin-top:.9rem">
+                <a href="https://dl.acm.org/doi/10.1145/3772318.3790727" target="_blank" rel="noopener noreferrer"
+                  class="btn-primary btn-sm">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                  Published Paper · CHI'26
+                </a>
+                <a href="https://www.lmu.de/de/newsroom/newsuebersicht/news/technologie-ein-kurzes-ich-denk-an-dich-schicken-9a3cf11d.html"
+                  target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                    <path d="M18 14h-8" />
+                    <path d="M15 18h-5" />
+                    <path d="M10 6h8v4h-8V6z" />
+                  </svg>
+                  News Article · LMU
+                </a>
+                <a href="https://blockpraktikumexperiencedesign.wordpress.com/category/ws24-25/" target="_blank"
+                  rel="noopener noreferrer" class="btn-ghost btn-sm">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="23 7 16 12 23 17 23 7" />
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                  </svg>
+                  Blog &amp; Video
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY CONTRIBUTION -->
+    <section id="contribution" aria-labelledby="h-contribution">
+      <div class="inner">
+        <div class="two-col">
+          <div class="reveal">
+            <div class="sec-label">My Contribution</div>
+            <h2 class="sec-h2" id="h-contribution">I shaped the experience from ideation to final execution</h2>
+            <p class="sec-text" style="margin-top:.75rem">I worked on this project end to end, from framing the design challenge to producing the final video and presentation.</p>
+          </div>
+          <div>
+            <div class="contrib-stack">
+              <div class="contrib-item reveal">
+                <div class="cdot" aria-hidden="true"></div>
+                <span>Experience Patterns, Personas, Storyboard, Scenarios, First Logo Design</span>
+              </div>
+              <div class="contrib-item reveal d1">
+                <div class="cdot" aria-hidden="true"></div>
+                <span>Developed user scenarios and emotional journeys</span>
+              </div>
+              <div class="contrib-item reveal d2">
+                <div class="cdot" aria-hidden="true"></div>
+                <span>Designed visual language & presentation content and slides</span>
+              </div>
+              <div class="contrib-item reveal d3">
+                <div class="cdot" aria-hidden="true"></div>
+                <span>Produced, edited and cut in-action video with voice over</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAKEAWAY -->
+    <section class="citation-section" aria-label="Key takeaway">
+      <div class="citation-inner">
+        <div class="sec-label reveal">Key Takeaway</div>
+        <blockquote class="cit-text reveal">
+          The most important interactions are often very simple: a single touch can communicate more than a thousand
+          words.
+        </blockquote>
+      </div>
+    </section>
+
+  </main>
+  <nav class="next-proj" aria-label="Next project">
+    <a class="next-card" href="stroeer.html">
+      <span>
+        <span class="note"><span class="note-txt">Next project</span></span>
+        <strong>Public Displays</strong>
+      </span>
+      <span class="next-media"><img src="img/stroeer/Stroeer.webp" alt="" loading="lazy"></span>
+      <span class="next-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="all-proj" href="index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to all projects</a>
+  </nav>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact" aria-labelledby="footer-h">
+    <section class="footer-cta">
+      <div class="footer-cta-inner">
+        <h2 class="footer-h2" id="footer-h">I'd love to hear from you.</h2>
+        <a href="mailto:manikath22@gmail.com" class="footer-mail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>manikath22@gmail.com</a>
+      </div>
+    </section>
+    <section class="footer-bot" aria-label="Footer links">
+      <div class="footer-bot-inner">
+        <div class="footer-bot-row">
+          <p class="footer-copy">© 2026 Katharina Manicke. All Rights Reserved.</p>
+          <nav class="footer-links" aria-label="Contact and privacy">
+            <a href="mailto:manikath22@gmail.com" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email</a>
+            <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer" class="footer-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
+            <a href="files/CV Katharina Manicke.pdf" download class="footer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download CV</a>
+            <a href="privacy.html" class="footer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></svg>Privacy</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+  <script src="assets/pages/coco.js"></script>
+</body>
+
+</html>

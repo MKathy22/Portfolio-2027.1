@@ -1,0 +1,40 @@
+/*
+ * kit-case.css: loaded after each case study's own <style> block, so the new
+ * design wins where an older page rule would fight it. Layout rules from the
+ * pages themselves are kept.
+ */
+
+/* numbered hand-written figure captions */
+figcaption .fig-n { font-family: var(--f-hand); font-size: 22px; font-weight: 700; color: var(--wine-text); line-height: 1; margin-right: 4px; }
+.proto-panel-img .fig-note { padding: 4px 16px 14px; }
+.user-img-card .fig-note { margin-top: 10px; }
+
+/* LMU Buddy: video frames are tinted panels, not black boxes */
+.mvp-img:has(video) { background: var(--wine-50) !important; }
+
+/* MVTec: project tiles behave like the home cards */
+.mv-proj { border: 0 !important; border-radius: var(--r-m) !important; background: var(--surface) !important; transform: none !important; box-shadow: none !important; transition: background .3s var(--ease-ui) !important; }
+.mv-proj::after { content: none !important; }
+.mv-proj:hover { background: var(--wine-50) !important; }
+.mv-proj-thumb { border-radius: 14px; overflow: hidden; margin: 10px 10px 0; }
+.proj-arrow { color: var(--wine-text) !important; box-shadow: inset 0 0 0 1.5px var(--wine-200) !important; }
+.mv-proj:hover .proj-arrow { background: var(--wine) !important; color: #fff !important; box-shadow: none !important; }
+.mv-modal { border-radius: var(--r-l) !important; }
+
+/* CoCo: scenario images keep their paired heights, softer corners */
+.scenario-pair img { border-radius: var(--r-m) !important; box-shadow: none !important; }
+
+/* thesis: research-question boxes sit on the wine colour */
+.box.rq { background: var(--wine) !important; }
+.chart-card { border: 0 !important; box-shadow: none !important; background: var(--surface) !important; border-radius: var(--r-m) !important; }
+
+/* page styles that used 11–13px text: lift to a readable minimum */
+.pill, .ueq-tag, .ba-label { font-size: 12.5px !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* inline-styled chips in hero meta (e.g. CoCo paper link) follow the chip style */
+.hero-meta a { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; min-height: 28px; border-radius: 999px !important; }
+
+/* every big number and stat uses the headline font */
+body.case main :is(.big, .num, .stat-n, .step-n),
+body.case main div[style*="font-size:2.2rem;font-weight:700"],
+body.case main div[style*="font-size:1.7rem;font-weight:700"] { font-family: var(--f-display); letter-spacing: -.03em; }

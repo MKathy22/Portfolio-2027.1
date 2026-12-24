@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="same-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b2348">
+  <meta name="color-scheme" content="light">
+  <title>K.Manicke - LMU Buddy</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="icon" type="image/png" href="img/Portrait2-sm.webp">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/kit.css">
+  <style>
+    /* MVP ROWS */
+    @media(max-width:700px) {
+      .mvp-row + .mvp-row { margin-top: 1.5rem; }
+      .stat-card, .card { margin-bottom: 0; }
+      .stats-grid, .users-grid { gap: 1.1rem; }
+    }
+    .mvp-card-inner { display: flex; flex-direction: column; gap: .75rem; justify-content: center; }
+    .mvp-card-inner .badge { align-self: flex-start; }
+    .mvp-card-inner ul { display: flex; flex-direction: column; gap: .35rem; }
+    .mvp-img:has(video) { background: #000; }
+    .mvp-img video { width: 100%; height: auto; display: block; }
+
+    /* ACCESSIBILITY LAYOUT */
+    .access-layout { display: grid; margin-top: 1.75rem; }
+    .access-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.1rem; }
+    @media(max-width:860px) { .access-cards { grid-template-columns: 1fr 1fr; } }
+
+    /* PROCESS */
+    .process-card { display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; }
+
+    /* FOOTER */
+    .ls-icon { background: var(--accent); }
+    .ls-icon img { filter: none; }
+  </style>
+  <link rel="stylesheet" href="assets/kit-case.css">
+  <script src="assets/kit.js" defer></script>
+</head>
+
+<body class="case">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- FLOATING ACTIONS -->
+  <div class="fab-wrap" role="region" aria-label="Quick actions">
+    <button class="fab" id="backTop" aria-label="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- DRAWER -->
+  <div class="drawer-overlay" id="dOverlay" aria-hidden="true"></div>
+  <nav class="side-drawer" id="sDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <button class="drawer-x" id="dClose" type="button" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="index.html#projects"><span>Projects</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="index.html#about"><span>About</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="index.html#testimonials"><span>Testimonials</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="files/CV Katharina Manicke.pdf" download><span>Download CV</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span></a>
+    <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="d-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span></a>
+    <a href="mailto:manikath22@gmail.com" class="drawer-contact-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact me</a>
+  </nav>
+
+  <!-- MAIN NAV -->
+  <header class="site-header" id="sHdr">
+    <div class="navbar">
+      <a href="index.html" class="brand" aria-label="Katharina Manicke, Product &amp; UX Designer – Home">
+        <img class="brand-mono" src="img/Portrait2-sm.webp" alt="" width="40" height="40">
+        <span class="brand-txt"><span class="brand-name">Katharina Manicke</span><span class="brand-role">Product &amp; UX Designer</span></span>
+      </a>
+      <div class="nav-cluster">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#testimonials">Testimonials</a>
+          <a href="files/CV Katharina Manicke.pdf" download>Download CV</a>
+        </nav>
+        <div class="hdr-right">
+          <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer" class="hdr-linkedin" aria-label="LinkedIn profile (opens in a new tab)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          </a>
+          <a href="mailto:manikath22@gmail.com" class="btn-contact">Contact me</a>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sDrawer"><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-section" id="top" aria-label="Project introduction">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <a href="index.html#projects" class="back-link-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to projects</a>
+        <p class="hero-eye" aria-hidden="true">Private Project · LMU Munich</p>
+        <h1 class="hero-title">Connecting Internationals<br><em>From Day One.</em></h1>
+        <p class="hero-sub">A mobile app for LMU's exchange programme that connects international students with a local buddy before they even arrive.</p>
+        <div class="hero-meta" role="group" aria-label="Project metadata">
+          <span class="badge">Aug 2025 – Jan 2026</span>
+          <span class="badge">Individual Project</span>
+          <span class="badge">UX Design</span>
+          <span class="badge">Interaction Design</span>
+          <span class="badge">App UI Design</span>
+          <span class="badge">Accessibility</span>
+        </div>
+      </div>
+      <div class="hero-mock" role="img" aria-label="LMU Buddy app mockup">
+        <picture>
+          <source media="(max-width: 860px)" srcset="img/lmubuddy/LMUBuddy.webp">
+          <img src="img/lmubuddy/LMUBuddy-HF.webp" alt="LMU Buddy app mockup showing the mobile interface">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAG NAV -->
+  <nav id="tag-nav" aria-label="Section navigation">
+    <div class="tag-nav-inner">
+      <a href="#problem"><span>Problem</span></a>
+      <a href="#goal"><span>Goal</span></a>
+      <a href="#solution"><span>Solution</span></a>
+      <a href="#research"><span>Research</span></a>
+      <a href="#users"><span>Users</span></a>
+      <a href="#prototyping"><span>Prototyping</span></a>
+      <a href="#mvp"><span>Features</span></a>
+      <a href="#accessibility"><span>Accessibility</span></a>
+      <a href="#process"><span>Process</span></a>
+      <a href="#future"><span>Future</span></a>
+      <a href="#reflection"><span>Reflection</span></a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+  <!-- PERSONAL MOTIVATION -->
+  <section id="motivation" aria-labelledby="h-motivation">
+    <div class="inner">
+      <div class="two-col" style="align-items:start">
+        <div class="reveal">
+          <div class="sec-label">Personal Motivation</div>
+          <h2 class="sec-h2" id="h-motivation">This project is personal.<br>I've lived both sides of this program.</h2>
+          <p class="sec-text" style="margin-top:.5rem">The LMU Buddy Program pairs incoming exchange students with experienced LMU students. Buddies help them with university life, settling into Munich and meeting people.</p>
+          <p class="sec-text" style="margin-top:.75rem">I've been part of this program on both sides, and I've <mark class="mk">seen exactly where its good intentions break down</mark>. This project comes directly from both experiences.</p>
+        </div>
+        <div style="display:flex;gap:1.1rem" role="list">
+          <div class="stat-card reveal" role="listitem" style="flex:1;text-align:center">
+            <div style="font-size:2.8rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:.4rem">2×</div>
+            <h4 class="stat-h">Exchange Student</h4>
+            <p class="stat-lbl">I spent two semesters abroad and know what it's like to arrive somewhere new without enough support.</p>
+          </div>
+          <div class="stat-card reveal d1" role="listitem" style="flex:1;text-align:center">
+            <div style="font-size:2.8rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:.4rem">4×</div>
+            <h4 class="stat-h">LMU Buddy</h4>
+            <p class="stat-lbl">I spent four semesters as a buddy. I wanted to help, but didn't have the tools to do it properly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- PROBLEM -->
+    <section id="problem" aria-labelledby="h-problem">
+      <div class="inner">
+        <div class="two-col">
+          <div class="reveal">
+            <div class="sec-label">The Problem</div>
+            <h2 class="sec-h2" id="h-problem">The program means well, but neither side has the tools to make it work.</h2>
+            <p class="sec-text" style="margin-top:.75rem">The program runs entirely on informal coordination: <mark class="mk">no platform, no shared space, no structure</mark>. It works when individuals fill the gap themselves. Most of the time, they can't.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1rem" role="list">
+            <div class="card num-card reveal" role="listitem">
+              <div class="num" aria-hidden="true">01</div>
+              <div><h4 class="sec-h4">No dedicated platform for either side</h4><p style="font-size:13px;color:var(--text-muted)">Buddies and exchange students use WhatsApp and email. There's no single place to coordinate or find program information.</p></div>
+            </div>
+            <div class="card num-card reveal d1" role="listitem">
+              <div class="num" aria-hidden="true">02</div>
+              <div><h4 class="sec-h4">No structure for the buddy relationship</h4><p style="font-size:13px;color:var(--text-muted)">Most pairings fade after the first messages. Buddies have no way to keep track of contact or to know if their support helps. Many internationals get the support they need too late.</p></div>
+            </div>
+            <div class="card num-card reveal d2" role="listitem">
+              <div class="num" aria-hidden="true">03</div>
+              <div><h4 class="sec-h4">No community or shared events space</h4><p style="font-size:13px;color:var(--text-muted)">Events exist, but they're almost impossible to find. Nothing connects exchange students with each other or with the buddy network.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOAL -->
+    <div id="goal" class="quote-section" role="region" aria-labelledby="h-goal">
+      <div class="quote-inner">
+        <div class="sec-label reveal" id="h-goal">The Goal</div>
+        <p class="quote-text reveal">Design a mobile app that brings the LMU Buddy Program to life and gives exchange students and their buddies the structure, tools and motivation to actually stay in touch.</p>
+      </div>
+    </div>
+
+    <!-- SOLUTION -->
+    <section id="solution" aria-labelledby="h-solution">
+      <div class="inner">
+        <div class="sec-label reveal">The Solution</div>
+        <h2 class="sec-h2 reveal" id="h-solution">A structured connection app built around the exchange experience.</h2>
+        <p class="sec-text reveal" style="margin-bottom:1.75rem">LMU Buddy puts onboarding, matching, chat and events for the program into one app.</p>
+        <div class="stats-grid reveal" role="list">
+          <div class="stat-card num-stat" role="listitem"><div class="stat-n" aria-hidden="true">01</div><div><h4 class="stat-h">Smart buddy matching</h4><p class="stat-lbl">Matched by faculty, home country and language.</p></div></div>
+          <div class="stat-card num-stat" role="listitem"><div class="stat-n" aria-hidden="true">02</div><div><h4 class="stat-h">Structured onboarding</h4><p class="stat-lbl">Guided first steps prompt both sides to connect and schedule their first meeting before the semester gets busy.</p></div></div>
+          <div class="stat-card num-stat" role="listitem"><div class="stat-n" aria-hidden="true">03</div><div><h4 class="stat-h">In-app messaging</h4><p class="stat-lbl">One place for chatting and sharing documents, no more scattered channels.</p></div></div>
+          <div class="stat-card num-stat" role="listitem"><div class="stat-n" aria-hidden="true">04</div><div><h4 class="stat-h">Event discovery</h4><p class="stat-lbl">Easy-to-join events and ways to get to know the new city.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" aria-labelledby="h-research">
+      <div class="inner">
+        <div class="sec-label reveal">Research &amp; Insights</div>
+        <h2 class="sec-h2 reveal" id="h-research">The problem was real, but the existing experience wasn't designed well.</h2>
+        <div class="stats-grid" role="list">
+          <div class="card reveal" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+            <div class="sec-h4">Exchange Students</div>
+            <p class="stat-lbl" style="margin-top:.4rem">deal with housing, registration, language and loneliness all at once, within the first 2–3 weeks</p>
+          </div>
+          <div class="card reveal d1" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="sec-h4">Buddy Programs Work</div>
+            <p class="stat-lbl" style="margin-top:.4rem">research shows peer mentoring helps people settle in faster and feel less alone in their first weeks abroad</p>
+          </div>
+          <div class="card reveal d2" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div class="sec-h4">Only If Activated</div>
+            <p class="stat-lbl" style="margin-top:.4rem">LMU buddy pairings often "fade out" within 2 weeks. Not from lack of interest, but from lack of structure</p>
+          </div>
+          <div class="card reveal" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <div class="sec-h4">Buddy Volunteers</div>
+            <p class="stat-lbl" style="margin-top:.4rem">want to help but have no tools to stay in touch, and their good intentions fade once their own semester gets busy</p>
+          </div>
+          <div class="card reveal d1" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div class="sec-h4">No structure</div>
+            <p class="stat-lbl" style="margin-top:.4rem">Bureaucracy, housing, a new city: exactly where a buddy could help. But program info is scattered, with no single place to start.</p>
+          </div>
+        </div>
+        <div class="reflection-box reveal">
+          <p class="rfl-label">Research Method Note</p>
+          <p>A content review of the LMU Buddy Program website and qualitative interviews with students who had participated as buddies or exchange students surfaced the "fade-out" pattern as the central design problem.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARGET USERS -->
+    <section id="users" aria-labelledby="h-users">
+      <div class="inner">
+        <div class="sec-label reveal">Target Users</div>
+        <h2 class="sec-h2 reveal" id="h-users">Two kinds of users, one shared semester.</h2>
+        <p class="sec-text reveal" style="margin-bottom:1.75rem">The app serves both sides of the pairing. Their needs are very different in the first weeks and grow closer as the semester goes on. Later in the project, a third user group was added: programme administrators, who organise the programme and supervise the buddy pairings.</p>
+        <div class="users-grid" role="list">
+          <div class="card reveal" role="listitem"><div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="sec-h4">Exchange Students</div><p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.4rem">Arriving for one or two semesters. Need practical info, a reliable contact, and orientation before their first lecture.</p></div>
+          <div class="card reveal d1" role="listitem"><div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div class="sec-h4">LMU Buddy Volunteers</div><p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.4rem">Motivated LMU students who signed up to help. Need tools that make staying in touch feel easy, not like admin work.</p></div>
+          <div class="card reveal d2" role="listitem"><div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg></div><div class="sec-h4">High Language Diversity</div><p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.4rem">Exchange students arrive from many countries. Accessible language and culturally neutral design were a must from the start.</p></div>
+          <div class="card reveal" role="listitem"><div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div class="sec-h4">Mobile-First Context</div><p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.4rem">A dedicated app, not a web portal, fits how students look for help during orientation.</p></div>
+          <div class="card reveal d1" role="listitem"><div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="sec-h4">Low Friction Tolerance</div><p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin-top:.4rem">Both groups have a lot on their minds early on. Every feature had to earn its place. If it added steps without value, it was cut.</p></div>
+        </div>
+        <div class="user-imgs reveal">
+          <div class="user-img-card"><img src="img/lmubuddy/Persona Exchange.webp" alt="Persona 1 – incoming exchange student"></div>
+          <div class="user-img-card"><img src="img/lmubuddy/Persona Local.webp" alt="Persona 2 – LMU buddy volunteer"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PROTOTYPING -->
+    <section id="prototyping" class="proto-section" aria-labelledby="h-proto">
+      <div class="proto-header">
+        <div class="sec-label">Prototyping</div>
+        <h2 class="sec-h2" id="h-proto">Sketch, Build, Test, Repeat.</h2>
+        <p>Four rounds of iteration, each one answering a specific question about user behaviour or interface logic</p>
+        <div class="proto-tabs" role="tablist" aria-label="Prototype fidelity levels">
+          <button class="proto-tab active" role="tab" aria-selected="true" aria-controls="panel-0" id="tab-0" data-tab="0">Wireframes &#8594; Low Fidelity</button>
+          <button class="proto-tab" role="tab" aria-selected="false" aria-controls="panel-1" id="tab-1" data-tab="1">Low &#8594; Mid Fidelity</button>
+          <button class="proto-tab" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" data-tab="2">Mid &#8594; High Fidelity</button>
+          <button class="proto-tab" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3" data-tab="3">High Fidelity &#8594; MVP</button>
+        </div>
+      </div>
+      <div class="proto-panels">
+        <div class="proto-panel active" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+          <div class="proto-panel-text">
+            <p>I started with wireframes to try out layout ideas without getting attached to visual details too early. They helped me focus on structure, hierarchy, and the overall user journey before any visual design decisions. I then turned them into low-fidelity screens in Figma, where I added more structure, defined the user flow, and organized the information more clearly across the screens.</p>
+          </div>
+          <div class="proto-panel-img"><img src="img/lmubuddy/W-LF.webp" alt="Wireframes and low fidelity prototype screens"></div>
+        </div>
+        <div class="proto-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+          <div class="proto-panel-text">
+            <p>The mid-fidelity prototype brought in more realistic content and a clearer visual structure. I added illustrations and refined the visual direction: the earlier orange tones became green and beige, for stronger contrast and a closer match with LMU's visual identity. I also started building an actual prototype flow by connecting screens and interactions, so the experience was easier to understand and navigate. This step mainly focused on fixing the most critical issues from the low-fidelity prototype, including:</p>
+            <ul class="proto-problems" style="margin-top:.75rem">
+              <li>Improving color and contrast</li>
+              <li>Creating a clearer visual hierarchy</li>
+              <li>Establishing a more structured and understandable flow</li>
+              <li>Refining the overall visuals and clarity</li>
+            </ul>
+          </div>
+          <div class="proto-panel-img"><img src="img/lmubuddy/LF-MF.webp" alt="Mid fidelity prototype and usability testing"></div>
+        </div>
+        <div class="proto-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+          <div class="proto-panel-text">
+            <p>For the high-fidelity prototype, I built on the mid-fidelity visual design and created more detailed, realistic screens. I refined the onboarding and registration flows, added pop-ups and typing interactions, and introduced additional screens so the app felt like a complete product. I also started designing different interaction and feedback states, including:</p>
+            <ul class="proto-problems" style="margin-top:.75rem">
+              <li>Pop-ups and confirmation interactions</li>
+              <li>Loading states</li>
+              <li>Error states</li>
+              <li>General user feedback states</li>
+            </ul>
+            <p style="margin-top:.75rem">I also created separate onboarding experiences for local and international students, so both groups were properly supported, depending on the information the university required.</p>
+          </div>
+          <div class="proto-panel-img"><img src="img/lmubuddy/MF-HF.webp" alt="Mid to high fidelity transition"></div>
+        </div>
+        <div class="proto-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+          <div class="proto-panel-text">
+            <p>To turn the high-fidelity prototype into the final MVP, I focused on improving consistency, clarity, and accessibility across the whole product. I made the green tone darker for sufficient contrast and created a component library that included:</p>
+            <ul class="proto-problems" style="margin-top:.75rem">
+              <li>Consistent components</li>
+              <li>Consistent icons</li>
+              <li>Consistent colors</li>
+              <li>Consistent spacing</li>
+            </ul>
+            <p style="margin-top:.75rem">I applied these components across all screens for a more unified and scalable design system. I also adjusted the homepage to reduce information overload, finalized the overall flow, and started adding an admin view alongside the student-focused experience. Finally, I built accessibility considerations into the MVP, including:</p>
+            <ul class="proto-problems" style="margin-top:.75rem">
+              <li>Language switching</li>
+              <li>Improved contrast</li>
+              <li>Clearer accessibility support throughout the interface</li>
+            </ul>
+          </div>
+          <div class="proto-panel-img"><img src="img/lmubuddy/HF-MVP.webp" alt="High fidelity MVP prototype screens"></div>
+        </div>
+      </div>
+      <div class="proto-nav" aria-label="Navigate between testing methods">
+        <button class="proto-arrow" id="proto-prev" aria-label="Previous testing method" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button class="proto-arrow" id="proto-next" aria-label="Next testing method">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- MVP -->
+    <section id="mvp" aria-labelledby="h-mvp">
+      <div class="inner">
+        <div class="sec-label reveal">Key Features</div>
+        <h2 class="sec-h2 reveal" id="h-mvp">The final MVP, scoped to what matters most.</h2>
+        <div class="mvp-rows">
+          <div class="mvp-row">
+            <div class="mvp-card-inner reveal">
+              <span class="badge" style="background:var(--accent-pale);color:var(--accent);border-color:transparent;font-weight:600">Profile</span>
+              <h3 class="sec-h3">AI-powered matching</h3>
+              <ul><li>AI-powered matching based on personal information and interests</li><li>Considers faculty, home country, and language preferences</li></ul>
+            </div>
+            <div class="mvp-img reveal d1"><video src="img/lmubuddy/ProfileLogin.mp4" muted loop playsinline aria-label="Profile and AI matching feature demo"></video></div>
+          </div>
+          <div class="mvp-row">
+            <div class="mvp-card-inner reveal">
+              <span class="badge" style="background:var(--accent-pale);color:var(--accent);border-color:transparent;font-weight:600">Information</span>
+              <h3 class="sec-h3">Everything you need, in one place</h3>
+              <ul><li>To-do list, emergency contacts, cultural do's &amp; don'ts</li><li>University links, data policy &amp; terms of use</li><li>Content tailored to exchange or local students</li></ul>
+            </div>
+            <div class="mvp-img reveal d1"><video src="img/lmubuddy/Information.mp4" muted loop playsinline aria-label="Information feature demo"></video></div>
+          </div>
+          <div class="mvp-row">
+            <div class="mvp-card-inner reveal">
+              <span class="badge" style="background:var(--accent-pale);color:var(--accent);border-color:transparent;font-weight:600">Activities, Explore &amp; Chat</span>
+              <h3 class="sec-h3">Connect, discover, and stay in touch</h3>
+              <ul><li>Join or create activities for other users to participate in</li><li>Shared calendar with activities and official programme events</li><li>Student-rated place reviews across Munich</li><li>Buddy chat and automatic group chats per activity</li></ul>
+            </div>
+            <div class="mvp-img reveal d1"><video src="img/lmubuddy/Explore.mp4" muted loop playsinline aria-label="Activities, explore and chat feature demo"></video></div>
+          </div>
+          <div class="mvp-row">
+            <div class="mvp-card-inner reveal">
+              <span class="badge" style="background:var(--accent-pale);color:var(--accent);border-color:transparent;font-weight:600">Admin View</span>
+              <h3 class="sec-h3">Visibility for programme coordinators</h3>
+              <ul><li>Overview of all active buddy pairings and their current status</li><li>Flag quiet relationships for follow-up and direct intervention</li><li>Event management and user administration across the programme</li></ul>
+            </div>
+            <div class="mvp-img reveal d1"><video src="img/lmubuddy/Admin.mp4" muted loop playsinline aria-label="Admin view for programme coordinators demo"></video></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESSIBILITY -->
+    <section id="accessibility" aria-labelledby="h-accessibility">
+      <div class="inner">
+        <div class="sec-label reveal">Accessibility</div>
+        <h2 class="sec-h2 reveal" id="h-accessibility">Designed to work for everyone.</h2>
+        <div class="access-layout">
+          <div class="access-cards" role="list">
+            <div class="stat-card reveal" role="listitem">
+              <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg></div>
+              <h4 class="stat-h">Language</h4>
+              <p class="stat-lbl">Content available in English and the user's first language.</p>
+            </div>
+            <div class="stat-card reveal d1" role="listitem">
+              <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <h4 class="stat-h">Readability</h4>
+              <p class="stat-lbl">Plain language throughout, short instructions, and simple navigation for users with English as their second language.</p>
+            </div>
+            <div class="stat-card reveal d2" role="listitem">
+              <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <h4 class="stat-h">Contrast &amp; Visual Hierarchy</h4>
+              <p class="stat-lbl">Color combinations and contrasts meet standards and are easy to identify. Tested for visual impairments such as color blindness, so states are also signalled by changes in font weight, not color alone.</p>
+            </div>
+            <div class="stat-card reveal d3" role="listitem">
+              <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <h4 class="stat-h">Inclusive Onboarding</h4>
+              <p class="stat-lbl">Simple, easy to follow step-by-step process.</p>
+            </div>
+            <div class="stat-card reveal" role="listitem">
+              <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <h4 class="stat-h">High Credibility</h4>
+              <p class="stat-lbl">University login and a report system keep the app safe and trustworthy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" aria-labelledby="h-process">
+      <div class="inner">
+        <div class="sec-label reveal">The Process</div>
+        <h2 class="sec-h2 reveal" id="h-process">Double Diamond, with deliberate divergence at each stage.</h2>
+        <div class="process-grid">
+          <div class="process-card reveal"><div class="step-n" aria-hidden="true">01</div><div><h4>Research</h4><ul><li>Content review of LMU Buddy website</li><li>Interviews with buddies &amp; exchange students</li><li>Affinity mapping of findings</li></ul></div></div>
+          <div class="process-card reveal d1"><div class="step-n" aria-hidden="true">02</div><div><h4>Ideation</h4><ul><li>Mindmap</li><li>Personas</li><li>Problem Statement</li><li>Goal</li><li>User Group</li><li>Solution Concept</li></ul></div></div>
+          <div class="process-card reveal d2"><div class="step-n" aria-hidden="true">03</div><div><h4>Prototyping</h4><ul><li>Wireframing</li><li>Logodesign</li><li>Low Fidelity Prototype</li><li>Mid Fidelity Prototype</li><li>Interactive High Fidelity Prototype</li><li>Interactive MVP of Key Features</li></ul></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUTURE DEVELOPMENT -->
+    <section id="future" aria-labelledby="h-future">
+      <div class="inner">
+        <div class="sec-label reveal">Future Development</div>
+        <h2 class="sec-h2 reveal" id="h-future">If this project continued, these would be the next priorities.</h2>
+        <div class="stats-grid" role="list">
+          <div class="stat-card reveal" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+            <h4 class="stat-h">Field Study</h4>
+            <p class="stat-lbl">User testing with the final prototype to validate the design before handoff.</p>
+          </div>
+          <div class="stat-card reveal d1" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <h4 class="stat-h">Implementation of Adjustments</h4>
+            <p class="stat-lbl">Apply necessary improvements based on field study findings.</p>
+          </div>
+          <div class="stat-card reveal d2" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <h4 class="stat-h">Present to University</h4>
+            <p class="stat-lbl">Present to LMU for feedback and approval of the concept and design direction.</p>
+          </div>
+          <div class="stat-card reveal d3" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h1v6"/><path d="M14 15h1"/><path d="M14 9h1v3h-1"/></svg></div>
+            <h4 class="stat-h">App Implementation</h4>
+            <p class="stat-lbl">Full development of the app including the AI-powered matching feature.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section id="reflection" aria-labelledby="h-reflection">
+      <div class="inner">
+        <div class="sec-label reveal">Reflection</div>
+        <h2 class="sec-h2 reveal" id="h-reflection">What I'd do differently.</h2>
+        <div class="stats-grid" role="list">
+          <div class="stat-card reveal" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h4 class="stat-h">Test the actual prototype earlier</h4>
+            <p class="stat-lbl">Most participants were asked before the prototype existed. Feedback from real users during the process would have shown earlier whether the design was going in the right direction.</p>
+          </div>
+          <div class="stat-card reveal d1" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <h4 class="stat-h">Involve programme coordinators from the start</h4>
+            <p class="stat-lbl">The admin view emerged late in the process. Getting coordinator input earlier would have shaped the information architecture and operational constraints from the beginning.</p>
+          </div>
+          <div class="stat-card reveal d2" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <h4 class="stat-h">Design for long-term relationships</h4>
+            <p class="stat-lbl">The MVP solves the current problems well, but sustaining relationships long term remains an open design question.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <nav class="next-proj" aria-label="Next project">
+    <a class="next-card" href="coco.html">
+      <span>
+        <span class="note"><span class="note-txt">Next project</span></span>
+        <strong>Communication Companion</strong>
+      </span>
+      <span class="next-media"><img src="img/coco/Coco.webp" alt="" loading="lazy"></span>
+      <span class="next-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="all-proj" href="index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to all projects</a>
+  </nav>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact" aria-labelledby="footer-h">
+    <section class="footer-cta">
+      <div class="footer-cta-inner">
+        <h2 class="footer-h2" id="footer-h">I'd love to hear from you.</h2>
+        <a href="mailto:manikath22@gmail.com" class="footer-mail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>manikath22@gmail.com</a>
+      </div>
+    </section>
+    <section class="footer-bot" aria-label="Footer links">
+      <div class="footer-bot-inner">
+        <div class="footer-bot-row">
+          <p class="footer-copy">© 2026 Katharina Manicke. All Rights Reserved.</p>
+          <nav class="footer-links" aria-label="Contact and privacy">
+            <a href="mailto:manikath22@gmail.com" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email</a>
+            <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer" class="footer-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
+            <a href="files/CV Katharina Manicke.pdf" download class="footer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download CV</a>
+            <a href="privacy.html" class="footer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></svg>Privacy</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </footer>
+  <script src="assets/pages/lmubuddy.js"></script>
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="same-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b2348">
+  <meta name="color-scheme" content="light">
+  <title>K.Manicke - MVTec</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="icon" type="image/png" href="img/Portrait2-sm.webp">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/kit.css">
+  <style>
+    /* ── APPROACH ── */
+    .approach-section { padding: clamp(2.5rem, 6vw, 4rem) var(--gutter); }
+    .approach-header { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .approach-header>p { font-size: 14px; color: var(--text-muted); max-width: 560px; }
+    .approach-cards { max-width: var(--max); margin: 2.5rem auto 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    @media(max-width:700px) { .approach-cards { grid-template-columns: 1fr; } }
+    .approach-card h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: .75rem; }
+    .approach-card p { font-size: 14px; color: var(--text-muted); line-height: 1.75; margin-bottom: .75rem; }
+
+    /* ── LEARNINGS ── */
+    .learn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.75rem; }
+    @media(max-width:700px) { .learn-grid { grid-template-columns: 1fr; } }
+    .learn-card { display: flex; flex-direction: column; gap: .75rem; }
+
+    /* ── PROB CARDS ── */
+    .prob-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; margin-top: 1.75rem; }
+
+    /* ── PROJECT CARDS (match main page .project-item) ── */
+    .mv-proj-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; margin-top: 1.5rem; max-width: 1000px; }
+    @media(max-width:640px) { .mv-proj-grid { grid-template-columns: 1fr; } }
+    .mv-proj { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); text-decoration: none; color: var(--text); position: relative; cursor: pointer; border-radius: var(--radius-card); background: var(--card-bg); font: inherit; text-align: left; padding: 0; transition: background .3s ease, box-shadow .3s ease, transform .3s ease; }
+    .mv-proj::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--grad); border-radius: 2px; width: 0; transition: width .5s ease; }
+    .mv-proj:hover { background: var(--bg-b); box-shadow: var(--shadow-card); transform: translateY(-3px); }
+    .mv-proj:hover::after { width: 100%; }
+    .mv-proj:hover h3 { color: var(--accent); }
+    .mv-proj:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .mv-proj-thumb { overflow: hidden; flex-shrink: 0; position: relative; height: 190px; width: 100%; }
+    .mv-proj-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: saturate(0); transition: transform .5s ease, filter .5s ease; }
+    .mv-proj:hover .mv-proj-thumb img { transform: scale(1.05); filter: saturate(1); }
+    .mv-proj-thumb.locked { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #efe9ea 0 12px, #e7dfe1 12px 24px); }
+    .mv-lock { width: 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    .mv-proj-body { min-width: 0; padding: 22px 22px 26px; display: flex; flex-direction: column; flex: 1; }
+    .mv-proj h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; line-height: 1.25; transition: color .25s; }
+    .mv-proj-row { display: flex; align-items: flex-end; gap: 16px; flex: 1; }
+    .mv-proj-row p { align-self: flex-start; }
+    .mv-proj p { font-size: 14px; color: var(--text-muted); line-height: 1.65; flex: 1; }
+    .proj-arrow { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; color: rgba(139,35,72,.3); box-shadow: inset 0 0 0 1.5px rgba(139,35,72,.2); display: flex; align-items: center; justify-content: center; transition: transform .3s, background .2s, color .2s, box-shadow .2s; }
+    .mv-proj:hover .proj-arrow { background: var(--grad); color: #fff; box-shadow: 0 3px 12px rgba(139,35,72,.28); filter: brightness(1.1); }
+    .mv-projects { padding-top: clamp(1.5rem, 3vw, 2.5rem) !important; }
+
+    /* ── OTHER PROJECTS POP-UP ── */
+    .mv-modal { position: fixed; inset: 0; margin: auto; height: fit-content; border: none; padding: 0; border-radius: 16px; max-width: min(440px, calc(100vw - 32px)); width: 100%; background: var(--card-bg); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    .mv-modal::backdrop { background: rgba(15,11,9,.55); }
+    .mv-modal[open] { animation: mvPop .25s ease; }
+    @keyframes mvPop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+    .mv-modal-inner { position: relative; padding: 2rem 1.75rem 1.75rem; }
+    .mv-modal-x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: var(--radius-btn); border: 1.5px solid rgba(0,0,0,.2); background: transparent; color: var(--text-mid); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: color .2s, border-color .2s, background .2s; }
+    .mv-modal-x:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+    .mv-modal-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .mv-modal h3 { font-size: 22px; font-weight: 700; line-height: 1.25; margin-bottom: .6rem; padding-right: 2rem; }
+    .mv-modal h3 em { font-style: normal; color: var(--accent); }
+    .mv-modal p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+    .mv-modal-nda { display: flex; gap: .6rem; align-items: flex-start; margin-top: 1rem; padding: .75rem 1rem; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--accent-pale); font-size: 12px; color: var(--accent-deep); line-height: 1.6; }
+    .mv-modal-nda svg { flex-shrink: 0; margin-top: 2px; }
+    .mv-modal-btn { margin-top: 1.25rem; }
+  </style>
+  <link rel="stylesheet" href="assets/kit-case.css">
+  <script src="assets/kit.js" defer></script>
+</head>
+
+<body class="case">
+
+  <div id="loading-screen" aria-hidden="true">
+    <div class="ls-icon"><img src="img/mvtec/Mvtec_logo.svg.png" alt=""></div>
+  </div>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="fab-wrap" role="region" aria-label="Quick actions">
+    <button class="fab" id="backTop" aria-label="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="drawer-overlay" id="dOverlay" aria-hidden="true"></div>
+  <nav class="side-drawer" id="sDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <button class="drawer-x" id="dClose" type="button" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="index.html#projects"><span>Projects</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="index.html#about"><span>About</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="index.html#testimonials"><span>Testimonials</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="files/CV Katharina Manicke.pdf" download><span>Download CV</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span></a>
+    <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="d-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span></a>
+    <a href="mailto:manikath22@gmail.com" class="drawer-contact-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact me</a>
+  </nav>
+
+  <header class="site-header" id="sHdr">
+    <div class="navbar">
+      <a href="index.html" class="brand" aria-label="Katharina Manicke, Product &amp; UX Designer – Home">
+        <img class="brand-mono" src="img/Portrait2-sm.webp" alt="" width="40" height="40">
+        <span class="brand-txt"><span class="brand-name">Katharina Manicke</span><span class="brand-role">Product &amp; UX Designer</span></span>
+      </a>
+      <div class="nav-cluster">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#testimonials">Testimonials</a>
+          <a href="files/CV Katharina Manicke.pdf" download>Download CV</a>
+        </nav>
+        <div class="hdr-right">
+          <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer" class="hdr-linkedin" aria-label="LinkedIn profile (opens in a new tab)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          </a>
+          <a href="mailto:manikath22@gmail.com" class="btn-contact">Contact me</a>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sDrawer"><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-section" id="top" aria-label="Project introduction">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <a href="index.html#projects" class="back-link-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to projects</a>
+        <p class="hero-eye" aria-hidden="true">UX Design · Student Job · Munich</p>
+        <h1 class="hero-title">Designing <em>Clarity</em><br>in <em>Complexity.</em></h1>
+        <p class="hero-sub">UX for next-generation machine vision software at MVTec Software GmbH. The tools are powerful, and the user needs are complex.</p>
+        <div class="hero-meta" role="group" aria-label="Project metadata">
+          <span class="badge">Dec 2025 – Oct 2026</span>
+          <span class="badge">AI & Accessibility Focus</span>
+          <span class="badge">B2B Enterprise UX</span>
+          <span class="badge">Working Student Job · Team</span>
+          <a href="https://www.mvtec.com/" target="_blank" rel="noopener noreferrer" class="badge">MVTec
+            Software GmbH</a>
+          <span class="badge badge-filled">NDA Protected</span>
+        </div>
+      </div>
+      <div class="hero-mock" role="img" aria-label="MVTec machine vision software interface">
+        <picture>
+          <source media="(max-width: 860px)" srcset="img/mvtec/MVTec.webp">
+          <img src="img/mvtec/MVTec-HF.webp" alt="MVTec Software — machine vision UI design">
+        </picture>
+        <div style="display:none"><svg viewBox="0 0 520 380" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(139,35,72,0.07)" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect width="520" height="380" fill="url(#grid)" />
+            <!-- main panel -->
+            <rect x="24" y="24" width="310" height="220" rx="10" fill="white" stroke="rgba(139,35,72,0.15)"
+              stroke-width="1.5" />
+            <rect x="24" y="24" width="310" height="36" rx="10" fill="rgba(139,35,72,0.07)" />
+            <rect x="24" y="50" width="310" height="10" fill="rgba(139,35,72,0.07)" />
+            <circle cx="44" cy="42" r="5" fill="rgba(139,35,72,0.2)" />
+            <circle cx="60" cy="42" r="5" fill="rgba(193,62,92,0.6)" />
+            <circle cx="76" cy="42" r="5" fill="rgba(139,35,72,0.1)" />
+            <rect x="96" y="37" width="80" height="10" rx="3" fill="rgba(139,35,72,0.15)" />
+            <!-- viewport -->
+            <rect x="40" y="72" width="148" height="110" rx="6" fill="rgba(139,35,72,0.04)" stroke="rgba(139,35,72,0.12)"
+              stroke-width="1" />
+            <line x1="40" y1="92" x2="188" y2="92" stroke="rgba(139,35,72,0.06)" stroke-width="1" />
+            <line x1="40" y1="112" x2="188" y2="112" stroke="rgba(139,35,72,0.06)" stroke-width="1" />
+            <line x1="40" y1="132" x2="188" y2="132" stroke="rgba(139,35,72,0.06)" stroke-width="1" />
+            <line x1="40" y1="152" x2="188" y2="152" stroke="rgba(139,35,72,0.06)" stroke-width="1" />
+            <!-- yellow detection box -->
+            <rect x="62" y="88" width="68" height="68" rx="3" fill="none" stroke="#c13e5c" stroke-width="1.5"
+              stroke-dasharray="4 2" />
+            <path d="M62 96 L62 88 L70 88" stroke="#c13e5c" stroke-width="2" stroke-linecap="round" />
+            <path d="M122 88 L130 88 L130 96" stroke="#c13e5c" stroke-width="2" stroke-linecap="round" />
+            <path d="M130 148 L130 156 L122 156" stroke="#c13e5c" stroke-width="2" stroke-linecap="round" />
+            <path d="M70 156 L62 156 L62 148" stroke="#c13e5c" stroke-width="2" stroke-linecap="round" />
+            <line x1="96" y1="115" x2="96" y2="129" stroke="#8b2348" stroke-width="1" opacity="0.4" />
+            <line x1="89" y1="122" x2="103" y2="122" stroke="#8b2348" stroke-width="1" opacity="0.4" />
+            <!-- side panel -->
+            <rect x="200" y="72" width="118" height="110" rx="6" fill="rgba(139,35,72,0.03)" stroke="rgba(139,35,72,0.08)"
+              stroke-width="1" />
+            <rect x="212" y="83" width="55" height="7" rx="3" fill="rgba(139,35,72,0.15)" />
+            <rect x="212" y="97" width="90" height="5" rx="2" fill="rgba(139,35,72,0.09)" />
+            <rect x="212" y="108" width="70" height="5" rx="2" fill="rgba(139,35,72,0.07)" />
+            <rect x="212" y="119" width="82" height="5" rx="2" fill="rgba(139,35,72,0.07)" />
+            <rect x="212" y="133" width="40" height="8" rx="3" fill="#8b2348" opacity="0.7" />
+            <rect x="258" y="133" width="44" height="8" rx="3" fill="rgba(139,35,72,0.08)" />
+            <!-- bottom bar -->
+            <rect x="40" y="196" width="278" height="32" rx="5" fill="rgba(139,35,72,0.04)" stroke="rgba(139,35,72,0.08)"
+              stroke-width="1" />
+            <rect x="50" y="206" width="38" height="12" rx="4" fill="#c13e5c" opacity="0.9" />
+            <rect x="96" y="206" width="38" height="12" rx="4" fill="rgba(139,35,72,0.1)" />
+            <rect x="142" y="206" width="38" height="12" rx="4" fill="rgba(139,35,72,0.1)" />
+            <!-- right tool panel -->
+            <rect x="350" y="24" width="144" height="340" rx="10" fill="white" stroke="rgba(139,35,72,0.12)"
+              stroke-width="1.5" />
+            <rect x="350" y="24" width="144" height="36" rx="10" fill="rgba(139,35,72,0.06)" />
+            <rect x="350" y="50" width="144" height="10" fill="rgba(139,35,72,0.06)" />
+            <rect x="368" y="36" width="60" height="10" rx="3" fill="rgba(139,35,72,0.15)" />
+            <rect x="364" y="68" width="116" height="36" rx="6" fill="rgba(193,62,92,0.1)" stroke="rgba(193,62,92,0.35)"
+              stroke-width="1" />
+            <rect x="374" y="76" width="16" height="16" rx="3" fill="rgba(193,62,92,0.5)" />
+            <rect x="396" y="79" width="56" height="6" rx="2" fill="rgba(139,35,72,0.15)" />
+            <rect x="396" y="89" width="40" height="5" rx="2" fill="rgba(139,35,72,0.09)" />
+            <rect x="364" y="112" width="116" height="36" rx="6" fill="rgba(139,35,72,0.03)" stroke="rgba(139,35,72,0.08)"
+              stroke-width="1" />
+            <rect x="374" y="120" width="16" height="16" rx="3" fill="rgba(139,35,72,0.1)" />
+            <rect x="396" y="123" width="48" height="6" rx="2" fill="rgba(139,35,72,0.12)" />
+            <rect x="396" y="133" width="34" height="5" rx="2" fill="rgba(139,35,72,0.07)" />
+            <rect x="364" y="156" width="116" height="36" rx="6" fill="rgba(139,35,72,0.03)" stroke="rgba(139,35,72,0.08)"
+              stroke-width="1" />
+            <rect x="374" y="164" width="16" height="16" rx="3" fill="rgba(139,35,72,0.1)" />
+            <rect x="396" y="167" width="52" height="6" rx="2" fill="rgba(139,35,72,0.12)" />
+            <rect x="396" y="177" width="38" height="5" rx="2" fill="rgba(139,35,72,0.07)" />
+            <line x1="364" y1="206" x2="478" y2="206" stroke="rgba(139,35,72,0.08)" stroke-width="1" />
+            <rect x="364" y="216" width="50" height="7" rx="3" fill="rgba(139,35,72,0.15)" />
+            <rect x="364" y="230" width="116" height="4" rx="2" fill="rgba(139,35,72,0.12)" />
+            <rect x="364" y="230" width="72" height="4" rx="2" fill="#c13e5c" opacity="0.8" />
+            <circle cx="436" cy="232" r="6" fill="#c13e5c" />
+            <rect x="364" y="248" width="116" height="4" rx="2" fill="rgba(139,35,72,0.12)" />
+            <rect x="364" y="248" width="44" height="4" rx="2" fill="#8b2348" opacity="0.4" />
+            <circle cx="408" cy="250" r="6" fill="#8b2348" opacity="0.5" />
+            <!-- bottom log panel -->
+            <rect x="24" y="260" width="310" height="104" rx="10" fill="white" stroke="rgba(139,35,72,0.12)"
+              stroke-width="1.5" />
+            <rect x="24" y="260" width="310" height="28" rx="10" fill="rgba(139,35,72,0.05)" />
+            <rect x="24" y="278" width="310" height="10" fill="rgba(139,35,72,0.05)" />
+            <rect x="38" y="268" width="55" height="8" rx="3" fill="rgba(139,35,72,0.15)" />
+            <rect x="38" y="296" width="8" height="8" rx="2" fill="rgba(193,62,92,0.8)" />
+            <rect x="52" y="298" width="120" height="5" rx="2" fill="rgba(139,35,72,0.1)" />
+            <rect x="38" y="312" width="8" height="8" rx="2" fill="rgba(139,35,72,0.2)" />
+            <rect x="52" y="314" width="90" height="5" rx="2" fill="rgba(139,35,72,0.08)" />
+            <rect x="38" y="328" width="8" height="8" rx="2" fill="rgba(139,35,72,0.15)" />
+            <rect x="52" y="330" width="140" height="5" rx="2" fill="rgba(139,35,72,0.08)" />
+            <!-- animated scan line -->
+            <line x1="40" y1="122" x2="188" y2="122" stroke="#c13e5c" stroke-width="1.5" opacity="0.6">
+              <animateTransform attributeName="transform" type="translate" from="0,0" to="0,48" dur="2s"
+                repeatCount="indefinite" additive="sum" />
+              <animate attributeName="opacity" values="0.7;0.1;0.7" dur="2s" repeatCount="indefinite" />
+            </line>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAG NAV — 6 links, minimal spacing, "Reflection" links to #learnings -->
+  <nav id="tag-nav" aria-label="Section navigation">
+    <div class="tag-nav-inner">
+      <a href="#context"><span>Context</span></a>
+      <a href="#challenge"><span>Challenge</span></a>
+      <a href="#problem"><span>Problem</span></a>
+      <a href="#approach"><span>Approach</span></a>
+      <a href="#impact"><span>Impact</span></a>
+      <a href="#learnings"><span>Reflection</span></a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- PROJECTS AT MVTEC -->
+    <section id="projects" class="mv-projects" aria-labelledby="h-projects">
+      <div class="inner">
+        <div class="sec-label reveal">Projects at MVTec</div>
+        <h2 class="sec-h2 reveal" id="h-projects">Sneak Peek — What I Worked On.</h2>
+        <p class="sec-text reveal">The one project I'm allowed to share publicly. It's not my biggest or most complex one and doesn't show the full scope of my work at MVTec, but it's a good look at how I work.</p>
+        <div class="mv-proj-grid reveal">
+          <a href="mvtec-docs.html" class="mv-proj">
+            <div class="mv-proj-thumb" aria-hidden="true"><img src="img/mvtec/NewVersion2.webp" alt="" loading="lazy"></div>
+            <div class="mv-proj-body">
+              <h3>Documentation HDevelopEvo</h3>
+              <div class="mv-proj-row">
+                <p>UI/UX redesign of the existing HDevelop documentation into a website format that made sense.</p>
+                <div class="proj-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
+              </div>
+            </div>
+          </a>
+          <a class="mv-proj" role="button" tabindex="0" id="otherProjBtn" aria-haspopup="dialog" aria-controls="otherProjModal">
+            <div class="mv-proj-thumb locked" aria-hidden="true"><span class="mv-lock"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div>
+            <div class="mv-proj-body">
+              <h3>Other Projects I've Worked On</h3>
+              <div class="mv-proj-row">
+                <p>I worked on several projects across different products, each with its own focus: some on my own as the main designer, some as part of the design team, including AI-related projects. That meant research, user testing and prototyping, many iterations, and close work with software developers and other UX designers.</p>
+                <div class="proj-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER PROJECTS POP-UP -->
+    <dialog class="mv-modal" id="otherProjModal" aria-labelledby="otherProjTitle">
+      <div class="mv-modal-inner">
+        <button type="button" class="mv-modal-x" id="otherProjClose" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <h3 id="otherProjTitle">Want to know more? <em>Let's talk!</em></h3>
+        <p>There's more behind the scenes than I can show here.<br>I'd love to walk you through it in person.</p>
+        <div class="mv-modal-nda"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span><strong>Under NDA.</strong> Screens and product details can't be shared publicly, but I'm happy to talk about the process, tools and approach.</span></div>
+        <a href="mailto:manikath22@gmail.com" class="btn-primary mv-modal-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email me</a>
+      </div>
+    </dialog>
+
+    <!-- CONTEXT -->
+    <section id="context" aria-labelledby="h-context">
+      <div class="inner">
+        <div class="sec-label reveal">The Context</div>
+        <h2 class="sec-h2 reveal" id="h-context">Modern machine vision software was powerful, and that power came with complexity.</h2>
+        <p class="sec-text reveal" style="margin-bottom:1.75rem;max-width:none">At MVTec Software GmbH, three core products were going through a major overhaul. Beyond a new look, the goal was to rethink how people interact with these complex systems. I worked in the in-house UX team, together with research and engineering.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;margin-top:1.5rem"
+          role="list">
+          <div class="card num-card reveal" role="listitem">
+            <div class="num" aria-hidden="true">01</div>
+            <div>
+              <h4 class="sec-h4">A modernized UI</h4>
+              <p style="font-size:13px;color:var(--text-muted)">We rethought the visual and interaction layer for expert users in high-stakes environments.</p>
+            </div>
+          </div>
+          <div class="card num-card reveal d1" role="listitem">
+            <div class="num" aria-hidden="true">02</div>
+            <div>
+              <h4 class="sec-h4">A restructured codebase</h4>
+              <p style="font-size:13px;color:var(--text-muted)">The backend was being refactored at the same time, so the design had to keep up with a moving foundation.</p>
+            </div>
+          </div>
+          <div class="card num-card reveal d2" role="listitem">
+            <div class="num" aria-hidden="true">03</div>
+            <div>
+              <h4 class="sec-h4">Future-ready scalability</h4>
+              <p style="font-size:13px;color:var(--text-muted)">Some parts were already in beta, others were still changing. The design had to stay flexible.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHALLENGE -->
+    <div id="challenge" class="quote-section" role="region"
+      aria-labelledby="h-challenge">
+      <div class="quote-inner">
+        <div class="sec-label reveal" id="h-challenge">The Challenge</div>
+        <p class="quote-text reveal">How might we redesign complex tools for two very different groups, experts who rely on the current system and newcomers who need clarity from day one, without breaking it for either?</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2rem;text-align:left" role="list">
+          <div class="stat-card num-card reveal" role="listitem">
+            <div class="num" aria-hidden="true">01</div>
+            <div>
+              <h4 class="stat-h" style="margin-bottom:.4rem">Existing Expert Users</h4>
+              <p class="stat-lbl">They knew the existing system inside out. Anything that broke their workflows cost them time and met resistance. Change had to feel like an upgrade, not a replacement.</p>
+            </div>
+          </div>
+          <div class="stat-card num-card reveal d1" role="listitem">
+            <div class="num" aria-hidden="true">02</div>
+            <div>
+              <h4 class="stat-h" style="margin-bottom:.4rem">New &amp; Potential Users</h4>
+              <p class="stat-lbl">They started without any context. They needed consistent patterns, little to remember, and the conventions they knew from other tools, so the learning curve wouldn't make them give up.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <section aria-labelledby="h-users">
+      <div class="inner">
+        <div class="sec-label reveal">Who We Designed For</div>
+        <h2 class="sec-h2 reveal" id="h-users">Highly technical experts doing precision-critical work.</h2>
+        <div class="stats-grid" role="list">
+          <div class="card reveal" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg></div>
+            <div class="sec-h4">Expert Users</div>
+            <p class="stat-lbl" style="margin-top:.4rem">Trained specialists who relied on the software for machine vision work that had to be right.</p>
+          </div>
+          <div class="card reveal d1" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg></div>
+            <div class="sec-h4">Precision-Critical</div>
+            <p class="stat-lbl" style="margin-top:.4rem">A wrong click meant a wrong result, so the interface had to earn trust at every step.</p>
+          </div>
+          <div class="card reveal d2" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg></div>
+            <div class="sec-h4">Legacy Familiarity</div>
+            <p class="stat-lbl" style="margin-top:.4rem">Users knew the existing patterns well. Change had to build on them, not throw them away.</p>
+          </div>
+          <div class="card reveal d1" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9" />
+                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                <polyline points="7 23 3 19 7 15" />
+                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+              </svg></div>
+            <div class="sec-h4">Dense Workflows</div>
+            <p class="stat-lbl" style="margin-top:.4rem">Long sessions with many parallel tasks. Every bit of effort spent on navigation was missing from the actual work.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE PROBLEM -->
+    <section id="problem" aria-labelledby="h-problem">
+      <div class="inner">
+        <div class="two-col">
+          <div class="reveal">
+            <div class="sec-label">The Problem</div>
+            <h2 class="sec-h2" id="h-problem">The interfaces mostly mirrored the system architecture.</h2>
+            <p class="sec-text" style="margin-top:.75rem">Working with the teams and analysing the products, we kept finding the same issue: the UIs had grown around the technical structure, not around how their users think about the work.</p>
+            <p class="sec-text" style="margin-top:.75rem">The challenge was to <mark class="mk">make
+              complexity usable</mark> without simplifying the software.</p>
+          </div>
+          <div class="prob-grid" style="margin-top:0" role="list">
+            <div class="prob-card num-card reveal" role="listitem">
+              <div class="num" aria-hidden="true">01</div>
+              <div>
+                <h4>Cognitive Overload</h4>
+                <p>Lots of information and little structure made it hard to see what mattered.</p>
+              </div>
+            </div>
+            <div class="prob-card num-card reveal d1" role="listitem">
+              <div class="num" aria-hidden="true">02</div>
+              <div>
+                <h4>Inefficient Workflows</h4>
+                <p>Everyday tasks took too many steps and slowed experts down.</p>
+              </div>
+            </div>
+            <div class="prob-card num-card reveal d2" role="listitem">
+              <div class="num" aria-hidden="true">03</div>
+              <div>
+                <h4>High Learning Curve</h4>
+                <p>Even standard operations were hard to learn, so the software was hard to get into for newcomers.</p>
+              </div>
+            </div>
+            <div class="prob-card num-card reveal" role="listitem">
+              <div class="num" aria-hidden="true">04</div>
+              <div>
+                <h4>Deviation from Industry Standards</h4>
+                <p>Interaction patterns differed from the conventions people knew from other tools, so even routine workflows took extra thought.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section id="approach" class="approach-section" aria-labelledby="h-approach">
+      <div class="approach-header">
+        <div class="sec-label reveal">Our Approach</div>
+        <h2 class="sec-h2 reveal" id="h-approach">Four things we focused on.</h2>
+      </div>
+      <div class="approach-cards">
+        <div class="card approach-card reveal">
+          <h3>Designing Alongside a Moving System</h3>
+          <p>Unlike most UX projects, the codebase underneath was changing while we designed. So instead of fixed solutions, we built flexible structures that could adapt as the system changed.</p>
+          <ul class="approach-problems" style="margin-top:.75rem">
+            <li>Flexible design patterns over rigid specs</li>
+            <li>Future-proof component structures</li>
+            <li>Close, continuous collaboration with developers</li>
+            <li>Iteration within real, living constraints</li>
+          </ul>
+        </div>
+        <div class="card approach-card reveal">
+          <h3>Creating Consistency Across Products</h3>
+          <p>With three products changing in parallel, they could easily drift apart. We looked for shared patterns and set principles that worked across all three.</p>
+          <ul class="approach-problems" style="margin-top:.75rem">
+            <li>Aligning interaction patterns across products</li>
+            <li>Establishing shared UI principles</li>
+            <li>Supporting a more unified user experience</li>
+            <li>Reducing redundant design decisions</li>
+          </ul>
+        </div>
+        <div class="card approach-card reveal">
+          <h3>Reducing Cognitive Load for Expert Users</h3>
+          <p>We didn't want to strip features out. We wanted the interface to feel lighter while keeping all its power, so experts could think about their work and not about the tool.</p>
+          <ul class="approach-problems" style="margin-top:.75rem">
+            <li>Clear information hierarchy throughout</li>
+            <li>Logical grouping of tools and data</li>
+            <li>Streamlined workflows for repeated tasks</li>
+            <li>Progressive disclosure for advanced features</li>
+          </ul>
+        </div>
+        <div class="card approach-card reveal">
+          <h3>Bridging UX and Engineering</h3>
+          <p>A big part of our role was translating: user needs into technical requirements, and system constraints into design decisions. That meant constant alignment and negotiating real trade-offs.</p>
+          <ul class="approach-problems" style="margin-top:.75rem">
+            <li>Translating user needs → technical requirements</li>
+            <li>Translating system constraints → design decisions</li>
+            <li>Continuous alignment with development team</li>
+            <li>Iterating within real, not ideal, constraints</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" aria-labelledby="h-impact">
+      <div class="inner">
+        <div class="sec-label reveal">Impact</div>
+        <h2 class="sec-h2 reveal" id="h-impact">What our work changed.</h2>
+        <p class="sec-text reveal">Grounded in real workflows and user needs.</p>
+        <div class="stats-grid" role="list">
+          <div class="card reveal" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m9 12 2 2 4-4" />
+              </svg></div>
+            <div class="sec-h4">Better Usability</div>
+            <p class="stat-lbl" style="margin-top:.4rem">Key workflows got easier and faster for expert users, with less friction in precision-critical tasks.</p>
+          </div>
+          <div class="card reveal d1" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg></div>
+            <div class="sec-h4">Cross-Product Alignment</div>
+            <p class="stat-lbl" style="margin-top:.4rem">Shared UX decisions brought the products closer together. Users found familiar patterns in whichever product they opened.</p>
+          </div>
+          <div class="card reveal d3" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg></div>
+            <div class="sec-h4">Shorter Learning Curve</div>
+            <p class="stat-lbl" style="margin-top:.4rem">A clearer structure made it easier for new users to get started, without taking depth away.</p>
+          </div>
+          <div class="card reveal" role="listitem">
+            <div class="research-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="21" y1="6" x2="3" y2="6" />
+                <line x1="15" y1="12" x2="3" y2="12" />
+                <line x1="17" y1="18" x2="3" y2="18" />
+              </svg></div>
+            <div class="sec-h4">Industry Alignment</div>
+            <p class="stat-lbl" style="margin-top:.4rem">UI patterns moved closer to established conventions, so users
+              spent less time learning the tool and more time doing their work.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNINGS + REFLECTION (combined, anchor: learnings) -->
+    <section id="learnings" aria-labelledby="h-learnings">
+      <div class="inner">
+        <div class="sec-label reveal">What I Learned</div>
+        <h2 class="sec-h2 reveal" id="h-learnings">This job changed how I think about UX.</h2>
+        <p class="sec-text reveal" style="margin-bottom:1.75rem">The problem was <mark class="mk">unstructured complexity</mark>,
+          not complexity itself.</p>
+        <div class="learn-grid" role="list">
+          <div class="learn-card num-card reveal" role="listitem"
+            style="flex-direction:row;align-items:center;gap:1.4rem">
+            <div class="num" aria-hidden="true">01</div>
+            <div>
+              <h4 class="sec-h4">Designing for Two User Types at Once</h4>
+              <p style="font-size:13px;color:var(--text-muted)">Experts needed power and speed, new users needed clarity and guidance. I learned to layer the interface so it worked for both: fast and familiar for people who knew it, guided for people who didn't.</p>
+            </div>
+          </div>
+          <div class="learn-card num-card reveal d1" role="listitem"
+            style="flex-direction:row;align-items:center;gap:1.4rem">
+            <div class="num" aria-hidden="true">02</div>
+            <div>
+              <h4 class="sec-h4">Working in Evolving Systems</h4>
+              <p style="font-size:13px;color:var(--text-muted)">Because the ground kept shifting, flexibility became a design principle. I learned to write down why we decided something, not only what, so the reasoning survived the next iteration.</p>
+            </div>
+          </div>
+          <div class="learn-card num-card reveal" role="listitem"
+            style="flex-direction:row;align-items:center;gap:1.4rem">
+            <div class="num" aria-hidden="true">03</div>
+            <div>
+              <h4 class="sec-h4">Convention as a Feature</h4>
+              <p style="font-size:13px;color:var(--text-muted)">Following industry-standard patterns is a usability decision, not a creative compromise: familiar structures let people focus on their task instead of on learning the tool.</p>
+            </div>
+          </div>
+          <div class="learn-card num-card reveal d2" role="listitem"
+            style="flex-direction:row;align-items:center;gap:1.4rem">
+            <div class="num" aria-hidden="true">04</div>
+            <div>
+              <h4 class="sec-h4">Balancing Ideal vs. Real</h4>
+              <p style="font-size:13px;color:var(--text-muted)">The best design decision was the one that could actually
+                ship. I got better at negotiating trade-offs without losing what mattered most for users.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+  <nav class="next-proj" aria-label="Next project">
+    <a class="next-card" href="lmubuddy.html">
+      <span>
+        <span class="note"><span class="note-txt">Next project</span></span>
+        <strong>LMU Buddy App</strong>
+      </span>
+      <span class="next-media"><img src="img/lmubuddy/LMUBuddy.webp" alt="" loading="lazy"></span>
+      <span class="next-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="all-proj" href="index.html#projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to all projects</a>
+  </nav>
+
+
+  <footer class="site-footer" id="contact" aria-labelledby="footer-h">
+    <section class="footer-cta">
+      <div class="footer-cta-inner">
+        <h2 class="footer-h2" id="footer-h">I'd love to hear from you.</h2>
+        <a href="mailto:manikath22@gmail.com" class="footer-mail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>manikath22@gmail.com</a>
+      </div>
+    </section>
+    <section class="footer-bot" aria-label="Footer links">
+      <div class="footer-bot-inner">
+        <div class="footer-bot-row">
+          <p class="footer-copy">© 2026 Katharina Manicke. All Rights Reserved.</p>
+          <nav class="footer-links" aria-label="Contact and privacy">
+            <a href="mailto:manikath22@gmail.com" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email</a>
+            <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer" class="footer-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
+            <a href="files/CV Katharina Manicke.pdf" download class="footer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download CV</a>
+            <a href="privacy.html" class="footer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></svg>Privacy</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+
+
+  <script src="assets/pages/mvtec.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="same-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8b2348">
+  <meta name="description" content="Portfolio of Katharina Manicke — Product Designer based in Munich." />
+  <meta name="color-scheme" content="light">
+  <title>Katharina Manicke</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="icon" type="image/png" href="img/Portrait2-sm.webp">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/kit.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/kit.js" defer></script>
+</head>
+
+<body class="home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="fab-wrap" role="region" aria-label="Quick actions">
+    <button class="fab" id="backTop" type="button" aria-label="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-overlay" id="dOverlay" aria-hidden="true"></div>
+  <nav class="side-drawer" id="sDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <button class="drawer-x" id="dClose" type="button" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="#projects"><span>Projects</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="#about"><span>About</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="#testimonials"><span>Testimonials</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a>
+    <a href="files/CV Katharina Manicke.pdf" download><span>Download CV</span><span class="d-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span></a>
+    <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="d-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span></a>
+    <a href="mailto:manikath22@gmail.com" class="drawer-contact-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact me</a>
+  </nav>
+
+  <header class="site-header" id="sHdr">
+    <div class="navbar">
+      <a href="#landing" class="brand" aria-label="Katharina Manicke, Product &amp; UX Designer – Home">
+        <img class="brand-mono" src="img/Portrait2-sm.webp" alt="" width="40" height="40">
+        <span class="brand-txt"><span class="brand-name">Katharina Manicke</span><span class="brand-role">Product &amp; UX Designer</span></span>
+      </a>
+      <div class="nav-cluster">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#projects" data-spy="projects">Projects</a>
+          <a href="#about" data-spy="about">About</a>
+          <a href="#testimonials" data-spy="testimonials">Testimonials</a>
+          <a href="files/CV Katharina Manicke.pdf" download>Download CV</a>
+        </nav>
+        <div class="hdr-right">
+          <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer" class="hdr-linkedin" aria-label="LinkedIn profile (opens in a new tab)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          </a>
+          <a href="mailto:manikath22@gmail.com" class="btn-contact">Contact me</a>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sDrawer"><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="home-hero" id="landing" aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-h">Designing the human side of <em class="u-wrap">complex <span class="u-word">technology<svg class="underline draw hero-ul" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C60 6 140 4 297 9"/></svg></span></em></h1>
+            <p class="lede" data-enter>I'm a product and UX designer with a Media Informatics background. I combine practical and research experience with efficient prototyping for inclusive, clean results.</p>
+            <div class="hero-actions" data-enter>
+              <a href="#projects" class="btn-primary">View my work
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+              </a>
+              <a href="files/CV Katharina Manicke.pdf" download class="btn-ghost">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download CV
+              </a>
+            </div>
+          </div>
+          <!-- wide screens: project images, each jumps to its card below; medium screens show .fan instead -->
+          <nav class="hero-tiles" aria-label="Projects at a glance">
+            <div class="ht-row ht-top">
+              <span class="ht-deco-pair" aria-hidden="true"><i class="ht-deco"></i><i class="ht-deco wine"></i></span>
+              <a href="#project-mvtec" aria-label="Computer Vision Software" class="htile ht-mvtec" style="--i:1">
+                <span class="ht-img"><img src="img/mvtec/MVTec.webp" alt="" width="1448" height="1086" loading="lazy"></span>
+              </a>
+              <a href="#project-lmubuddy" aria-label="LMU Buddy App" class="htile ht-lmu" style="--i:2">
+                <span class="ht-img"><img src="img/lmubuddy/LMUBuddy.webp" alt="" width="1536" height="1024" loading="lazy"></span>
+              </a>
+              <i class="ht-deco wine tall" aria-hidden="true"></i>
+            </div>
+            <div class="ht-row ht-bottom">
+              <a href="#project-thesis" aria-label="Public Security Interfaces" class="htile ht-thesis" style="--i:3">
+                <span class="ht-img"><img src="img/thesis/MasterThesis.webp" alt="" width="1359" height="1019" loading="lazy"></span>
+              </a>
+              <div class="ht-stack">
+              <a href="#project-coco" aria-label="CoCo — Communication Companion" class="htile ht-coco" style="--i:4">
+                <span class="ht-img"><img src="img/coco/Coco.webp" alt="" width="1536" height="1024" loading="lazy"></span>
+              </a>
+              <a href="#project-stroeer" aria-label="Public Displays" class="htile ht-stroeer" style="--i:5">
+                <span class="ht-img"><img src="img/stroeer/Stroeer.webp" alt="" width="1448" height="1086" loading="lazy"></span>
+              </a>
+              </div>
+            </div>
+          </nav>
+          <div class="fan" aria-hidden="true">
+            <div class="fan-card"><img loading="lazy" src="img/lmubuddy/LMUBuddy-HF.webp" alt="" width="975" height="1316"></div>
+            <div class="fan-card"><img loading="lazy" src="img/thesis/MasterThesis - HF.webp" alt="" width="1031" height="1375"></div>
+            <div class="fan-card"><img loading="lazy" src="img/coco/CocoHF.webp" alt="" width="890" height="1187"></div>
+            <span class="note draw fan-note fan-note-tl"><span class="note-txt">from sticky notes to fully<br>functional prototypes,<br>developed with AI support</span><svg width="84" height="46" viewBox="0 0 84 46"><path d="M6 4C30 4 54 14 64 40"/><path d="M69 24l-5 16-14-9"/></svg></span>
+            <span class="note draw fan-note fan-note-br"><svg width="84" height="96" viewBox="0 0 84 96"><path d="M78 92C52 84 22 56 14 8"/><path d="M4 24L14 8l15 11"/></svg><span class="note-txt">deep user research<br>&amp; iteration processes</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="band projects" id="projects" aria-labelledby="proj-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="h2" id="proj-h" data-rv>A small <em>selection</em></h2>
+          </div>
+          <p class="lede" data-rv>Work across UX, UI, web, app and product design, from problem research to refined prototypes.</p>
+        </div>
+
+        <div class="proj-list">
+          <a href="thesis.html" id="project-thesis" class="proj featured" data-rv>
+            <div class="proj-media">
+              <img src="img/thesis/MasterThesis.webp" alt="" width="1359" height="1019" loading="lazy">
+            </div>
+            <div class="proj-body">
+                            <h3 class="proj-title">Public Security Interfaces — AI Learning</h3>
+              <p class="proj-desc">Researching how AI-generated learning content on public displays can improve IT security training and learning in corporate environments.</p>
+              <div class="proj-tags"><span class="tag">UX research &amp; design</span><span class="tag">Generative AI</span><span class="tag">HCI master thesis</span><span class="tag">Industry collaboration</span></div>
+              <span class="proj-cta">Read case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+
+          <a href="mvtec.html" id="project-mvtec" class="proj" data-rv style="--i:0">
+            <div class="proj-media">
+              <img src="img/mvtec/MVTec.webp" alt="" width="1448" height="1086" loading="lazy">
+            </div>
+            <div class="proj-body">
+              <h3 class="proj-title">Computer Vision Software</h3>
+              <p class="proj-desc">Accessible interfaces for computer vision and deep learning software, making highly technical tools easier to use.</p>
+              <div class="proj-tags"><span class="tag">B2B enterprise UX</span><span class="tag">Accessibility</span><span class="tag">AI</span><span class="tag">MVTec GmbH</span></div>
+              <span class="proj-cta">Read case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+
+          <a href="lmubuddy.html" id="project-lmubuddy" class="proj" data-rv style="--i:1">
+            <div class="proj-media">
+              <img src="img/lmubuddy/LMUBuddy.webp" alt="" width="1536" height="1024" loading="lazy">
+            </div>
+            <div class="proj-body">
+              <h3 class="proj-title">LMU Buddy App</h3>
+              <p class="proj-desc">An app that connects local and international students, based on interviews with both groups and designed for clear, accessible interactions.</p>
+              <div class="proj-tags"><span class="tag">UX &amp; App UI design</span><span class="tag">Interaction design</span><span class="tag">Accessibility</span></div>
+              <span class="proj-cta">Read case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+
+          <!-- SkillSwap hidden for now — remove this comment wrapper to show it again
+          <a href="skillswap.html" class="proj" data-rv>
+            <div class="proj-media"><img src="img/skillswap/Skillswap.webp" alt="" loading="lazy"></div>
+            <div class="proj-body">
+              <p class="proj-meta">SkillSwap · Product design</p>
+              <h3 class="proj-title">Social Learning Platform</h3>
+              <p class="proj-desc">A skill exchange platform designed for peer-to-peer and collaborative learning — from research over user testing to prototyping.</p>
+              <div class="proj-tags"><span class="tag">UX &amp; interaction design</span><span class="tag">Mobile app UI</span><span class="tag">Product design</span></div>
+            </div>
+          </a>
+          -->
+
+          <a href="coco.html" id="project-coco" class="proj" data-rv style="--i:0">
+            <div class="proj-media">
+              <img src="img/coco/Coco.webp" alt="" width="1536" height="1024" loading="lazy">
+            </div>
+            <div class="proj-body">
+              <h3 class="proj-title">CoCo — Communication Companion</h3>
+              <p class="proj-desc">A connected plush toy that helps parents and young children feel close when they're apart. Tangible interaction, no screens.</p>
+              <div class="proj-tags"><span class="tag">XD &amp; UX design</span><span class="tag">Product design</span><span class="tag">Published at CHI '26</span></div>
+              <span class="proj-cta">Read case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+
+          <a href="stroeer.html" id="project-stroeer" class="proj" data-rv style="--i:1">
+            <div class="proj-media">
+              <img src="img/stroeer/Stroeer.webp" alt="" width="1448" height="1086" loading="lazy">
+            </div>
+            <div class="proj-body">
+              <h3 class="proj-title">Public Displays</h3>
+              <p class="proj-desc">Visual and motion design for digital out-of-home media across Germany: content for public displays that millions of people pass every day.</p>
+              <div class="proj-tags"><span class="tag">Graphic &amp; motion design</span><span class="tag">Adobe CC</span><span class="tag">Ströer SE &amp; Co. KGaA</span></div>
+              <span class="proj-cta">Read case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGOS -->
+    <section class="logos" aria-labelledby="co-h">
+      <div class="wrap logos-inner" data-rv>
+        <p class="logos-label" id="co-h">Worked and studied with</p>
+        <div class="logo-row">
+          <a href="https://www.mvtec.com/" target="_blank" rel="noopener noreferrer" aria-label="MVTec (opens in a new tab)"><img src="img/logos/MVTec.webp" alt="MVTec" width="1620" height="667" loading="lazy"></a>
+          <a href="https://www.stroeer.de/en/" target="_blank" rel="noopener noreferrer" aria-label="Ströer (opens in a new tab)"><img src="img/logos/STROEER.png" alt="Ströer" width="913" height="313" loading="lazy"></a>
+          <a href="https://www.stroeer.de/en/planning-booking/out-of-home-advertising/public-video-infoscreen/" target="_blank" rel="noopener noreferrer" aria-label="Infoscreen (opens in a new tab)"><img src="img/logos/Infoscreen.png" alt="Infoscreen" width="800" height="217" loading="lazy"></a>
+          <a href="https://www.uts.edu.au/" target="_blank" rel="noopener noreferrer" aria-label="University of Technology Sydney (opens in a new tab)"><img src="img/logos/UTS.png" alt="UTS Sydney" width="856" height="228" loading="lazy"></a>
+          <a href="https://www.lmu.de/en/" target="_blank" rel="noopener noreferrer" aria-label="LMU Munich (opens in a new tab)"><img src="img/logos/LMUlong.png" alt="LMU Munich" width="400" height="189" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="band caps" id="services" aria-labelledby="svc-h">
+      <div class="wrap caps-grid">
+        <div class="caps-head">
+          <h2 class="h2" id="svc-h" data-rv>What I <em>bring</em></h2>
+          <p class="lede" data-rv>Design depth with a developer's understanding of how things get built.</p>
+        </div>
+        <div>
+          <div class="cap-list">
+            <article class="cap" data-rv style="--i:1">
+              <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+              <h3>Product design</h3>
+              <ul><li>Design systems &amp; libraries</li><li>Concept development</li><li>User-centered strategies</li></ul>
+            </article>
+            <article class="cap" data-rv style="--i:0">
+              <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.042 21.672 13.684 16.6m0 0-2.51 2.225.569-9.47 5.227 7.917-3.286-.672Zm-7.518-.267A8.25 8.25 0 1 1 20.25 10.5M8.288 14.212A5.25 5.25 0 1 1 17.25 10.5"/></svg></div>
+              <h3>UX &amp; UI design</h3>
+              <ul><li>User research &amp; usability testing</li><li>Wireframing &amp; prototyping</li><li>Intuitive &amp; accessible solutions</li></ul>
+            </article>
+            <article class="cap" data-rv style="--i:1">
+              <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+              <h3>Mobile app design</h3>
+              <ul><li>Modern mobile interface design</li><li>App prototyping &amp; user flows</li><li>Usability &amp; engagement focus</li></ul>
+            </article>
+            <article class="cap" data-rv style="--i:0">
+              <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+              <h3>Web design &amp; development</h3>
+              <ul><li>Creative redesign &amp; refinement</li><li>Accessibility &amp; UX focus</li><li>Frontend development</li></ul>
+            </article>
+          </div>
+
+          <div class="tools" data-rv>
+            <h3>Tools &amp; technologies</h3>
+            <div class="tool-chips">
+              <span class="tool"><img src="img/tools/figma.svg" alt="" loading="lazy">Figma</span>
+              <span class="tool"><img src="img/tools/miro.svg" alt="" loading="lazy">Miro</span>
+              <span class="tool"><img src="img/tools/claude-code.svg" alt="" loading="lazy">Claude Code</span>
+              <span class="tool"><img src="img/tools/chatgpt.svg" alt="" loading="lazy">ChatGPT</span>
+              <span class="tool"><img src="img/tools/jira.svg" alt="" loading="lazy">Jira</span>
+              <span class="tool"><img src="img/tools/confluence.svg" alt="" loading="lazy">Confluence</span>
+              <span class="tool"><img src="img/tools/html.svg" alt="" loading="lazy">HTML5</span>
+              <span class="tool"><img src="img/tools/css.svg" alt="" loading="lazy">CSS3</span>
+              <span class="tool"><img src="img/tools/js.svg" alt="" loading="lazy">JavaScript</span>
+              <span class="tool"><img src="img/tools/vscode.svg" alt="" loading="lazy">VS Code</span>
+              <span class="tool"><img src="img/tools/github.svg" alt="" loading="lazy">GitHub</span>
+              <span class="tool"><img src="img/tools/kotlin.svg" alt="" loading="lazy">Kotlin</span>
+              <span class="tool"><img src="img/tools/adobe-cc.svg" alt="" loading="lazy">Adobe CC</span>
+              <span class="tool"><img src="img/tools/ps.svg" alt="" loading="lazy">Photoshop</span>
+              <span class="tool"><img src="img/tools/ae.svg" alt="" loading="lazy">After Effects</span>
+              <span class="tool"><img src="img/tools/canva.svg" alt="" loading="lazy">Canva</span>
+              <span class="tool"><img src="img/tools/microsoft.svg" alt="" loading="lazy">Microsoft</span>
+              <span class="tool"><img src="img/tools/davinci-resolve.svg" alt="" loading="lazy">DaVinci Resolve</span>
+              <span class="tool"><img src="img/tools/maya.svg" alt="" loading="lazy">Autodesk Maya</span>
+              <span class="tool"><img src="img/tools/harmony.svg" alt="" loading="lazy">Harmony</span>
+              <span class="tool-note">and a lot more :)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="band about" id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="about-photo">
+            <div class="ph" data-rv="wipe"><img src="img/Portrait.webp" alt="Katharina Manicke, Product Designer based in Munich" width="616" height="821" loading="lazy"></div>
+            <span class="note draw me-note" aria-hidden="true"><span class="note-txt">this is me!</span><svg width="96" height="92" viewBox="0 0 96 92"><path d="M4 86C40 84 72 60 88 10"/><path d="M76 18l12-8 4 14"/></svg></span>
+          </div>
+          <div class="about-copy">
+            <h2 class="h2" id="about-h" data-rv><em>The person</em> behind the work</h2>
+            <p data-rv>I'm a Product and UX/UI Designer with a background in Media Informatics, so I know how complex technical systems work under the hood. My work is about making that technology easier to use: interfaces that are usable, engaging and inclusive for the people who actually work with them.</p>
+            <p data-rv>I work well in interdisciplinary teams and on my own. I like structured thinking, open communication, and decisions that come from real user needs. Untangling a complex problem until it feels simple is the part of the job I enjoy most, and I keep trying new methods and tools, including new AI options, along the way.</p>
+          </div>
+        </div>
+
+        <div class="tl-cols">
+          <section aria-labelledby="edu-h">
+            <h3 class="tl-sec-ttl" id="edu-h" data-rv>Education</h3>
+            <div class="tl">
+              <div class="tl-item" data-rv><div class="tl-date"><time>2024 – 2026</time></div><div class="tl-body"><h4>M.Sc. Media Informatics</h4><p>Ludwig Maximilian University Munich — Focus on UX/UI Design, HCI, Frontend Development &amp; AI</p></div></div>
+              <div class="tl-item" data-rv><div class="tl-date"><time>Feb – Jun 2025</time></div><div class="tl-body"><h4>Exchange semester</h4><p>University of Technology Sydney — Interaction Design &amp; Internet Programming</p></div></div>
+              <div class="tl-item" data-rv><div class="tl-date"><time>2020 – 2024</time></div><div class="tl-body"><h4>B.Sc. Media Informatics</h4><p>Ludwig Maximilian University Munich — Focus on HCI, Computer Science &amp; Media Design</p></div></div>
+              <div class="tl-item" data-rv><div class="tl-date"><time>Feb – Jun 2023</time></div><div class="tl-body"><h4>Exchange semester</h4><p>University of Technology Sydney — Interaction Design &amp; 2D/3D Animation</p></div></div>
+            </div>
+          </section>
+          <section aria-labelledby="exp-h">
+            <h3 class="tl-sec-ttl" id="exp-h" data-rv>Work experience</h3>
+            <div class="tl">
+              <div class="tl-item" data-rv><div class="tl-date"><time>Dec 2025 – Oct 2026</time></div><div class="tl-body"><h4>Working Student UX Design</h4><p>MVTec GmbH — UX/UI Design of Computer Vision &amp; Deep Learning Software</p></div></div>
+              <div class="tl-item" data-rv><div class="tl-date"><time>Mar 2022 – Jan 2025</time></div><div class="tl-body"><h4>Working Student Media &amp; Communication Design</h4><p>Ströer SE &amp; Co. — Content Creation &amp; Design for Public Displays</p></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="band testimonials" id="testimonials" aria-labelledby="testi-h">
+      <div class="wrap">
+        <div class="testi-top">
+          <div>
+            <h2 class="h2" id="testi-h" data-rv>What <em>others say</em> about my work</h2>
+          </div>
+          <div class="testi-nav">
+            <span class="testi-count" id="testiCount" aria-live="polite">1 / 4</span>
+            <button class="testi-arrow" id="testiPrev" type="button" aria-label="Previous testimonial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg></button>
+            <button class="testi-arrow" id="testiNext" type="button" aria-label="Next testimonial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="testi-track" id="testiTrack" tabindex="0" aria-label="Testimonials, drag, swipe or use the arrow keys">
+          <article class="testi-card" aria-label="1 of 4: Wolfgang M.">
+            <span class="q-mark" aria-hidden="true">“</span>
+            <p class="testi-lead">Her ability to familiarise herself quickly enabled her to understand even the most complex situations immediately.</p>
+            <p class="testi-body" id="tc-m">Her ability to familiarise herself quickly enabled her to understand even the most complex situations immediately and to recognise key aspects. Of particular note is her professional work in Figma and design systems, with confident use of modern working methods and AI-powered tools for ideation and structuring. Ms. Manicke achieved particularly successful results in […] development and compelling presentation of a concept for AI settings in the HALCON IDE HDevelopEVO to relevant stakeholders. […] We sincerely regret the departure of Ms. Manicke, as we will be losing a very capable employee.</p>
+            <span class="q-mark q-end" aria-hidden="true">”</span>
+            <div class="testi-person"><p class="testi-role">Teamlead VA Frameworks · MVTec Software GmbH</p><p class="testi-name">Wolfgang M.</p></div>
+          </article>
+          <article class="testi-card" aria-label="2 of 4: Isabell H.">
+            <span class="q-mark" aria-hidden="true">“</span>
+            <p class="testi-lead">Consistently impressed with her exceptionally high level of commitment and initiative.</p>
+            <p class="testi-body" id="tc-a">Ms. Manicke possessed a high level of expertise that enabled her to consistently achieve above-average work results. She consistently impressed with her exceptionally high level of commitment and initiative. In all situations, she consistently achieved excellent results. Ms. Manicke always performed her role to our fullest satisfaction and met our expectations in every respect in the best possible way. Due to her friendly and helpful manner, Ms. Manicke was also highly valued by our clients and business partners.</p>
+            <span class="q-mark q-end" aria-hidden="true">”</span>
+            <div class="testi-person"><p class="testi-role">Human Resources · Infoscreen GmbH, Ströer SE &amp; Co.</p><p class="testi-name">Isabell H.</p></div>
+          </article>
+          <article class="testi-card" aria-label="3 of 4: Alejandra M.">
+            <span class="q-mark" aria-hidden="true">“</span>
+            <p class="testi-lead">Her ability to develop integrated solutions to complex problems was particularly notable.</p>
+            <p class="testi-body" id="tc-b">Ms. Manicke has demonstrated remarkable aptitude and enthusiasm for Interaction Design. Her participation in my courses was characterised by strong aesthetical skills, creativity, and interest in how interactive technologies influence social interactions and user experiences. She approached each assignment, and the particular final project with a high level of professionalism and curiosity, exhibiting strong teamwork and producing work that exceeded expectations. Her ability to conceptualise and develop integrated solutions to complex problems was particularly notable.</p>
+            <span class="q-mark q-end" aria-hidden="true">”</span>
+            <div class="testi-person"><p class="testi-role">Academic &amp; Researcher in Interaction Design · UTS Sydney</p><p class="testi-name">Alejandra M.</p></div>
+          </article>
+          <article class="testi-card" aria-label="4 of 4: Florian A.">
+            <span class="q-mark" aria-hidden="true">“</span>
+            <p class="testi-lead">Versatile concepts, implemented visually in a creative and well-thought-out way.</p>
+            <p class="testi-body" id="tc-c">She approached every task with a high level of professionalism, enthusiasm, and curiosity and consistently exceeded expectations. I was particularly impressed by her ability to develop versatile concepts and to implement these ideas visually in a creative and well-thought-out way. In addition to her academic strengths, Ms. Manicke also brings extensive professional experience. Her experience has provided her with additional practical knowledge and a solid understanding of design practice and user interaction and underlines her ability to apply theoretical knowledge to practical challenges.</p>
+            <span class="q-mark q-end" aria-hidden="true">”</span>
+            <div class="testi-person"><p class="testi-role">Prof. of Media Informatics · LMU Munich</p><p class="testi-name">Florian A.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLE -->
+    <section class="band principle" aria-label="Design philosophy">
+      <div class="wrap principle-inner">
+        <blockquote data-rv>Every challenge has a <em>thoughtful solution<svg class="underline draw" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C60 6 140 4 297 9"/></svg></em></blockquote>
+        <p data-rv>I solve problems and design experiences that make people's lives a little easier.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="contact" aria-labelledby="footer-h">
+    <section class="footer-cta">
+      <div class="footer-cta-inner">
+        <h2 class="footer-h2" id="footer-h">I'd love to hear from you.</h2>
+        <a href="mailto:manikath22@gmail.com" class="footer-mail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>manikath22@gmail.com</a>
+      </div>
+    </section>
+    <section class="footer-bot" aria-label="Footer links">
+      <div class="footer-bot-inner">
+        <div class="footer-bot-row">
+          <p class="footer-copy">© 2026 Katharina Manicke. All Rights Reserved.</p>
+          <nav class="footer-links" aria-label="Contact and privacy">
+            <a href="mailto:manikath22@gmail.com" class="footer-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email</a>
+            <a href="https://www.linkedin.com/in/katharina-m-b577282b3/?locale=en_US" target="_blank" rel="noopener noreferrer" class="footer-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
+            <a href="files/CV Katharina Manicke.pdf" download class="footer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download CV</a>
+            <a href="privacy.html" class="footer-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></svg>Privacy</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+
+  <script src="assets/pages/index.js"></script>
+</body>
+</html>
