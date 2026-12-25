@@ -331,6 +331,9 @@
       const p = Math.min(1, Math.max(0, (innerHeight * 0.5 - r.top) / r.height));
       prog.style.setProperty('--p', p.toFixed(4));
       tagNav.classList.toggle('gone', r.bottom < innerHeight * 0.3);
+      // docked = the chapter bar has reached the header; only then does the band behind it grow (kit.css)
+      const dockTop = parseFloat(getComputedStyle(tagNav).top) || 0;
+      root.classList.toggle('tag-docked', tagNav.getBoundingClientRect().top <= dockTop + 1 && !tagNav.classList.contains('gone'));
     };
     let ticking = false;
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
@@ -472,12 +475,12 @@
       const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
       const LOGO = {
         thesis: 'img/logos/LMU.png', mvtec: 'img/mvtec/Mvtec_logo.svg.png', 'mvtec-docs': 'img/mvtec/Mvtec_logo.svg.png',
-        lmubuddy: 'img/lmubuddy/LMU Logo.png', coco: 'img/coco/Logo.png', stroeer: 'img/logos/STROEER.png', skillswap: 'img/skillswap/Logo.png'
+        lmubuddy: 'img/lmubuddy/LMU Logo.png', coco: 'img/coco/Logo.png', stroeer: 'img/logos/STROEER.png'
       };
       const src = isHome ? 'img/Portrait2-sm.webp' : (LOGO[page] || 'img/Portrait2-sm.webp');
       const NAMES = {
         thesis: 'PSUIs – AI Security Learning', mvtec: 'MVTec GmbH – Computer Vision', 'mvtec-docs': 'MVTec GmbH – HDevelop Documentation',
-        lmubuddy: 'LMU Buddy App', coco: 'CoCo – Communication Companion', stroeer: 'Ströer SE & Co. – Public Displays', skillswap: 'SkillSwap – Social Learning Platform'
+        lmubuddy: 'LMU Buddy App', coco: 'CoCo – Communication Companion', stroeer: 'Ströer SE & Co. – Public Displays'
       };
       const ttl = isHome ? 'Katharina Manicke' : (NAMES[page] || d.title);
       ld.innerHTML = '<div class="ld-in"><div class="ld-mark"><svg class="ld-ring" viewBox="0 0 132 132" aria-hidden="true"><circle class="trk" cx="66" cy="66" r="62"/><circle class="bar" cx="66" cy="66" r="62"/></svg><span class="ld-dot"></span><div class="ld-tile"><img alt=""></div></div><div class="ld-txt"><p class="ld-kicker"></p><p class="ld-name"></p><p class="ld-role"></p></div></div>';

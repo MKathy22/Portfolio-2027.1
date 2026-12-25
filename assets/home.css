@@ -47,11 +47,7 @@
 .fan-note-br svg { margin-right: 46%; }
 @keyframes fan-in { from { opacity: 0; transform: translateY(40px) rotate(0deg) scale(.94); } to { opacity: 1; transform: rotate(var(--r)); } }
 
-@media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .fan { max-width: 320px; margin: 112px auto 72px; }
-  .fan-note-tl { left: -6%; top: -98px; }
-}
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
 
 /* ── PROJECTS (Anima-style cards) ── */
 .proj-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
@@ -198,25 +194,28 @@ html[data-theme="dark"] .tool img:is([src$="/ae.svg"], [src$="/maya.svg"]) { bac
 .testi-track.dragging * { pointer-events: none; }
 
 /* ── HERO, three versions (same in light and dark mode) ───────────────────
-   up to 640px:    text and buttons only
-   641 to 1100px:  three stacked pictures with handwritten notes (.fan)
+   up to 900px:    text and buttons only (no room beside the headline)
+   901 to 1100px:  three stacked pictures with handwritten notes (.fan)
    from 1101px:    project image grid (.hero-tiles) */
-@media (max-width: 640px) { .fan { display: none; } .home-hero { padding-bottom: 32px; } }
+@media (max-width: 900px) { .fan { display: none; } }
+@media (max-width: 640px) { .home-hero { padding-bottom: 32px; } }
 .hero-tiles { display: none; }
 html[data-theme="dark"] body.home { --paper: #0e0b0d; --page-bg: #0e0b0d; }
-html[data-theme="dark"] .home-hero { position: relative; isolation: isolate; }
-html[data-theme="dark"] .home-hero::before {
+/* round wine glows at the edges, in both modes */
+.home-hero { position: relative; isolation: isolate; --g1: rgba(186, 59, 101, .24); --g2: rgba(186, 59, 101, .2); --g3: rgba(186, 59, 101, .18); --g4: rgba(186, 59, 101, .26); }
+html[data-theme="dark"] .home-hero { --g1: rgba(186, 59, 101, .36); --g2: rgba(186, 59, 101, .3); --g3: rgba(186, 59, 101, .27); --g4: rgba(186, 59, 101, .39); }
+.home-hero::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(circle at 0 6%, rgba(186, 59, 101, .36), transparent min(300px, 45vw)),
-    radial-gradient(circle at 102% 32%, rgba(186, 59, 101, .3), transparent min(260px, 40vw)),
-    radial-gradient(circle at 0 88%, rgba(186, 59, 101, .27), transparent min(280px, 42vw)),
-    radial-gradient(circle at 100% 92%, rgba(186, 59, 101, .39), transparent min(340px, 50vw));
+    radial-gradient(circle at 0 6%, var(--g1), transparent min(300px, 45vw)),
+    radial-gradient(circle at 102% 32%, var(--g2), transparent min(260px, 40vw)),
+    radial-gradient(circle at 0 88%, var(--g3), transparent min(280px, 42vw)),
+    radial-gradient(circle at 100% 92%, var(--g4), transparent min(340px, 50vw));
   -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent);
 }
 /* the solid band behind the header would cut off the glow, so it waits until the page is scrolled */
-html[data-theme="dark"] body.home::after { transition: opacity .25s; }
-html[data-theme="dark"] body.home:not(:has(.site-header.scrolled))::after { opacity: 0; }
+body.home::after { transition: opacity .25s; }
+body.home:not(:has(.site-header.scrolled))::after { opacity: 0; }
 
 html[data-theme="dark"] .hero-actions .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px #7d6f76; }
 html[data-theme="dark"] .hero-actions .btn-ghost:hover { background: rgba(255, 255, 255, .07); }
