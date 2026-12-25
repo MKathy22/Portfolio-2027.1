@@ -239,8 +239,8 @@ html[data-theme="dark"] .ht-deco.wine { background: linear-gradient(165deg, rgba
 /* photo and overlay are cut out together, 1px in, so no light photo edge can show around the tile */
 .ht-img { position: absolute; inset: 0; z-index: -1; clip-path: inset(1px round var(--r-m)); opacity: .999; }
 .ht-img img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); transition: transform .9s var(--ease); }
-/* overlay: light veil in light mode, darker in dark mode */
-.ht-img::after { content: ''; position: absolute; inset: -2px; background: linear-gradient(to top, rgba(40, 14, 25, .3), rgba(40, 14, 25, .08)); transition: opacity .4s; }
+/* overlay: soft white veil in light mode, dark veil in dark mode */
+.ht-img::after { content: ''; position: absolute; inset: -2px; background: linear-gradient(to top, rgba(255, 250, 252, .34), rgba(255, 250, 252, .2)); transition: opacity .4s; }
 html[data-theme="dark"] .ht-img::after { background: linear-gradient(to top, rgba(20, 11, 15, .72), rgba(28, 14, 20, .44)); }
 .htile:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 @media (hover: hover) {
